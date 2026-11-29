@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f5f1">
+<title>Offline | DocMem</title>
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  /* Self-contained: served by the service worker when there is no connection,
+     so it must not depend on the app's scripts or stylesheets. */
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+    padding: 2rem 1.5rem; background: #f3f5f1; color: #18213a;
+    font: 17px/1.55 "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  }
+  .logo { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.25rem; }
+  .logo img { width: 28px; height: 28px; border-radius: 7px; }
+  main { margin: auto 0; max-width: 28rem; padding: 3rem 0; }
+  h1 { margin: 0; font-size: 2.5rem; line-height: 1.1; letter-spacing: -.02em; }
+  p { margin: .75rem 0 0; color: #4b546b; }
+  button {
+    margin-top: 2rem; height: 3rem; padding: 0 1.25rem; border: 0; border-radius: .5rem;
+    background: #2c3e9e; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  button:hover { background: #1f2d78; }
+  button:focus-visible { outline: 2px solid #2c3e9e; outline-offset: 2px; }
+  @media (min-width: 640px) { body { padding: 2rem 2.5rem; } }
+</style>
+</head>
+<body>
+  <span class="logo"><img src="/icons/icon-192.png" alt="">DocMem</span>
+  <main>
+    <h1>You're offline</h1>
+    <p>This page hasn't been opened on this device yet, so there's no saved copy. Pages you've already visited still open without a connection.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>
