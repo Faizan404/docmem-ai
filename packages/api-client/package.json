@@ -1,0 +1,10 @@
+{
+  "name": "@docmem/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "@docmem/shared-types": "workspace:*" },
+  "devDependencies": { "typescript": "^5" }
+}
