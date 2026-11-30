@@ -2,7 +2,7 @@
 
 Ambient clinical scribe for Pakistani doctors. It turns an Urdu / English (code-switched, Roman Urdu) consultation into a grounded SOAP note and prescription that the doctor reviews and approves. The full product plan and 30-day milestones are in `../docmem.md` (written under the earlier name "Shifa Scribe").
 
-**Status:** Milestone 1 UI is done and runs against a mock API (localStorage). The FastAPI backend (Groq LLM, evals) is next.
+**Status:** Milestone 1 UI is done (mock API in localStorage). Backend in progress: `services/api` drafts grounded notes with Groq (`POST /dev/note`). Next: synthetic data, verifier, evals, then wiring the UI to the API.
 
 ## Working with the user
 
@@ -21,9 +21,13 @@ pnpm typecheck                 # all packages
 pnpm lint
 pnpm --filter @docmem/web build && pnpm --filter @docmem/web start   # production (needed for PWA / service worker)
 pnpm --filter @docmem/web icons                                      # regenerate PWA icons from the logo mark
+pnpm api                       # FastAPI on http://localhost:8000 (docs at /docs)
+pnpm api:test                  # backend unit tests (no LLM calls)
+cd services/api && RUN_LIVE=1 uv run pytest -m live -s               # tests that call Groq
+cd services/api && uv run ruff check app tests && uv run ruff format app tests
 ```
 
-Before finishing a change: `pnpm typecheck` and `pnpm lint` must pass, and UI changes should be checked in a browser.
+Before finishing a change: `pnpm typecheck` and `pnpm lint` must pass, and UI changes should be checked in a browser. For backend changes, `pnpm api:test` and ruff must pass; run the live tests when prompts or drafting logic change.
 
 ## Layout
 
@@ -37,9 +41,11 @@ apps/web/                Next.js 16 app (App Router, Tailwind v4, GSAP, Redux To
   public/sw.js           hand-written service worker; public/offline.html fallback
 packages/shared-types/   domain types (ClinicalNote, Prescription, Alert); later generated from OpenAPI
 packages/api-client/     ApiClient interface + createMockClient (localStorage) + sample consultations
+services/api/            FastAPI (Python 3.12, uv). app/: config, db, llm/ (client, strict_schema),
+                         drafting/ (prompt, llm_schema, spans, service), safety/allergy, routers/, schemas/
 ```
 
-Planned (not built yet): `services/api` (FastAPI), `services/mcp-tools`, `evals/`, `data/`.
+Planned (not built yet): `services/mcp-tools`, `evals/`, `data/`.
 
 ## Architecture rules
 
@@ -50,6 +56,16 @@ Planned (not built yet): `services/api` (FastAPI), `services/mcp-tools`, `evals/
   - Note being edited → `review-slice` (pure reducers). Autosave is listener middleware in `store/index.ts` (400 ms debounce).
   - Keep out of Redux: form inputs, dialog open state, the PWA install store (a non-serializable browser event, see `components/pwa/install.tsx`), and animation geometry.
 - **Grounding is the core product rule:** every prescription item carries a `sourceSpan` into the transcript. Missing info is `null` plus a `missing_info` alert, never guessed. Critical alerts block approval.
+
+## Backend rules
+
+- **LLM:** Groq through the OpenAI SDK (`app/llm/client.py`); the provider is just a base URL plus a key. `draft_model` = `openai/gpt-oss-120b`, `judge_model` = `openai/gpt-oss-20b`. Langfuse traces every call when its keys are set.
+- **Structured output:** always strict JSON schema, built with `strict_schema()` from a Pydantic model.
+- **The LLM copies quotes; code computes offsets** (`drafting/spans.py`). Never ask the model for character positions.
+- **Safety-critical rules live in code, not the prompt:** missing-field alerts, unsupported-quote alerts, allergy checks.
+- API schemas mirror `packages/shared-types` and are camelCase on the wire (`ApiModel` alias generator).
+- Bump `PROMPT_VERSION` on every prompt change. The transcript is untrusted data: keep it delimited and keep the injection rule in the prompt.
+- Postgres is local (`DATABASE_URL`). pgvector isn't installed yet (needed in Week 3: `brew install pgvector`).
 
 ## Next.js 16 gotchas (read `apps/web/AGENTS.md`)
 
