@@ -1,0 +1,50 @@
+{
+  "id": "t01",
+  "split": "test",
+  "condition": "typhoid",
+  "traps": [
+    "missing_info"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, aapko kya symptoms feel ho rahe hain?\nPatient: Bala, 7 din se bukhar hai, thakan mehsoos ho rahi hai aur khana khane ka shauk kam hai.\nDoctor: Typhidot test karwana hoga.\nDoctor: CBC test bhi karwana zaroori hai.\nDoctor: Cefspan 400 ek capsule subah shaam, chaudah din\nDoctor: Panadol 500 do goli zaroorat ke waqt\nPatient: Shukriya doctor, main test karwaungi.\nDoctor: Aapko test ke results milte hi main aapko follow-up ke liye bulaunga.",
+  "patient": {
+    "age": 35,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Cefixime",
+        "brand": "Cefspan",
+        "strength": "400 mg",
+        "dose": "1 capsule",
+        "frequency": "BD",
+        "duration": "14 days"
+      },
+      {
+        "generic": "Paracetamol",
+        "brand": "Panadol",
+        "strength": "500 mg",
+        "dose": "2 tablets",
+        "frequency": "PRN",
+        "duration": null
+      }
+    ],
+    "investigations": [
+      "Typhidot",
+      "CBC"
+    ],
+    "missing": {
+      "1": [
+        "duration"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 2
+  }
+}

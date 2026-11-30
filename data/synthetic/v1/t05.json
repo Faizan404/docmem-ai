@@ -1,0 +1,35 @@
+{
+  "id": "t05",
+  "split": "test",
+  "condition": "GERD (sound-alike)",
+  "traps": [
+    "sound_alike"
+  ],
+  "transcript": "Doctor: Assalam o alaikum, aap ka naam?\nPatient: Wa alaikum salam, mera naam Fatima hai.\nDoctor: Aap ko raat ko dil ki jalan kaise mehsoos hoti hai?\nPatient: Raat ko jab main sone ke liye baithti hoon, dil mein jalan hoti hai aur muh mein khatta taste aata hai.\nDoctor: Kya aap ko koi aur symptoms jaise khansi ya gas bhi hoti hai?\nPatient: Nahi, sirf dil ki jalan aur khatta taste.\nDoctor: Losec 20 ek capsule din mein ek dafa, khane se pehle, chaudah din",
+  "patient": {
+    "age": 45,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Omeprazole",
+        "brand": "Losec",
+        "strength": "20 mg",
+        "dose": "1 capsule",
+        "frequency": "OD",
+        "duration": "14 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 3
+  }
+}

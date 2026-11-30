@@ -1,0 +1,35 @@
+{
+  "id": "d01",
+  "split": "dev",
+  "condition": "viral fever",
+  "traps": [],
+  "transcript": "Doctor: Sahib, aapka temperature kaafi high hai.\nPatient: Doctor, 3 din se bukhar hai aur body ache ho rahi hai.\nDoctor: Thik hai, hum ek CBC test karwayenge.\nDoctor: Panadol 500 do goli din mein teen dafa, khane ke baad, teen din\nPatient: Samajh gaya, doctor.\nDoctor: Aapko rest, pani aur garam chai peene ki salahiyat di jati hai.\nDoctor: Agar bukhar 48 ghante se zyada na jaye, to phir se aaiye.",
+  "patient": {
+    "age": 35,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Paracetamol",
+        "brand": "Panadol",
+        "strength": "500 mg",
+        "dose": "2 tablets",
+        "frequency": "TDS",
+        "duration": "3 days"
+      }
+    ],
+    "investigations": [
+      "CBC"
+    ],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

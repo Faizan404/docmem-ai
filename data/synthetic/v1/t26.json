@@ -1,0 +1,33 @@
+{
+  "id": "t26",
+  "split": "test",
+  "condition": "conjunctivitis",
+  "traps": [],
+  "transcript": "Doctor: Aap ke bachay ki aankhen red hain aur subah sticky discharge ho raha hai?\nPatient: Ji, doctor, bachay ki aankhen red hain aur subah sticky discharge hota hai.\nDoctor: Kya aapne pehle koi eye drops use kiye hain?\nPatient: Nahi, abhi tak koi drops use nahi kiye.\nDoctor: Tobrex eye drops do qatray din mein char dafa, paanch din\nDoctor: Iske alawa aankhen saaf karna aur haath dhona zaroori hai.\nDoctor: Agar 48 ghante ke andar behtari na ho to clinic aana.",
+  "patient": {
+    "age": 12,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Tobramycin",
+        "brand": "Tobrex",
+        "strength": null,
+        "dose": "2 drops",
+        "frequency": "QID",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 3
+  }
+}

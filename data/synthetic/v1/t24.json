@@ -1,0 +1,44 @@
+{
+  "id": "t24",
+  "split": "test",
+  "condition": "otitis media + penicillin allergy",
+  "traps": [
+    "allergy",
+    "missing_info"
+  ],
+  "transcript": "Doctor: Assalamualaikum, kaise ho?\nPatient: Walaikum assalam, bohot dard hai\nDoctor: Kitni der se dard hai?\nPatient: Do din se\nDoctor: Kya dard bilkul ghat raha hai?\nPatient: Nahi, hamesha hai\nDoctor: Augmentin syrup ek chamach subah shaam",
+  "patient": {
+    "age": 6,
+    "sex": "female",
+    "allergies": [
+      "Penicillin"
+    ],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Amoxicillin + Clavulanic acid",
+        "brand": "Augmentin",
+        "strength": null,
+        "dose": "5 ml",
+        "frequency": "BD",
+        "duration": null
+      }
+    ],
+    "investigations": [],
+    "missing": {
+      "0": [
+        "duration"
+      ]
+    },
+    "allergy_conflicts": [
+      0
+    ],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

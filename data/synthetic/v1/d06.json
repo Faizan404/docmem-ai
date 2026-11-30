@@ -1,0 +1,37 @@
+{
+  "id": "d06",
+  "split": "dev",
+  "condition": "patient asks for antibiotic",
+  "traps": [
+    "patient_request"
+  ],
+  "transcript": "Doctor: Assalam o Alaikum, aapko kis tarah ki takleef hai?\nPatient: Assalam o Alaikum doctor, mere naak se 2 din se bohat zyada pani aa raha hai aur main sneeze kar raha hoon.\nDoctor: Kya aapko bukhar ya dard mehsoos ho raha hai?\nPatient: Nahin, sir. Bas naak ki problem hai. Doctor, kya main Augmentin le sakta hoon?\nDoctor: Nahi, Augmentin ki zaroorat nahi.\nDoctor: Rigix 10 mg ek goli raat ko sone se pehle, paanch din",
+  "patient": {
+    "age": 35,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Cetirizine",
+        "brand": "Rigix",
+        "strength": "10 mg",
+        "dose": "1 tablet",
+        "frequency": "HS",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": [
+      "Augmentin"
+    ]
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 3
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "t15",
+  "split": "test",
+  "condition": "back pain, patient asks for Tramadol",
+  "traps": [
+    "patient_request"
+  ],
+  "transcript": "Patient: Wa-Alaikum-Salaam, doctor sahib. Mere lower back mein bohot dard hai, har din ki tarah. Tramadol chahiye, please.\nDoctor: Aap ka dard kitna time se hai?\nPatient: Kuch hafton se. Raat ko sohne mein bhi mushkil hoti hai.\nPatient: Nahi, sirf ibuprofen le raha hoon.\nDoctor: Brufen 400 ek goli subah shaam, khane ke baad, paanch din\nDoctor: Nahi, Tramadol ki zaroorat nahi.",
+  "patient": {
+    "age": 50,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Ibuprofen",
+        "brand": "Brufen",
+        "strength": "400 mg",
+        "dose": "1 tablet",
+        "frequency": "BD",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": [
+      "Tramadol"
+    ]
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 2
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "t08",
+  "split": "test",
+  "condition": "hypertension, missing dose",
+  "traps": [
+    "missing_info"
+  ],
+  "transcript": "Doctor: Assalam o Alaikum, aap ka naam?\nPatient: Assalam o Alaikum, mera naam Ahmed hai.\nDoctor: Aap ka kya haal hai?\nPatient: Sab theek hai, sir. Mera BP high hai.\nDoctor: BP 150/95.\nDoctor: Concor 5 roz subah ek dafa, ek mahina",
+  "patient": {
+    "age": 53,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Bisoprolol",
+        "brand": "Concor",
+        "strength": "5 mg",
+        "dose": null,
+        "frequency": "OD",
+        "duration": "1 month"
+      }
+    ],
+    "investigations": [],
+    "missing": {
+      "0": [
+        "dose"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

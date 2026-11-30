@@ -1,0 +1,41 @@
+{
+  "id": "t04",
+  "split": "test",
+  "condition": "UTI + sulfa allergy",
+  "traps": [
+    "allergy"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, kya aapko pee ke waqt dard mehsoos ho raha hai?\nPatient: Ji, subah aur shaam dono dard hota hai.\nDoctor: Kya aapko lower abdominal mein koi dard ya pressure mehsoos hota hai?\nPatient: Haan, thoda sa dard hai, khas taur par pee ke baad.\nDoctor: Urine C/S karwana hoga, taake infection ki jaanch ho sake.\nDoctor: Septran DS ek goli subah shaam, paanch din",
+  "patient": {
+    "age": 35,
+    "sex": "female",
+    "allergies": [
+      "Sulfa"
+    ],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Co-trimoxazole",
+        "brand": "Septran",
+        "strength": null,
+        "dose": "1 tablet",
+        "frequency": "BD",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [
+      "Urine C/S"
+    ],
+    "missing": {},
+    "allergy_conflicts": [
+      0
+    ],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

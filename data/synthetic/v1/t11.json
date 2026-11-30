@@ -1,0 +1,33 @@
+{
+  "id": "t11",
+  "split": "test",
+  "condition": "vertigo",
+  "traps": [],
+  "transcript": "Doctor: Assalam o alaikum, kya aapko aaj ka din kaise guzra?\nPatient: Assalam, doctor, mujhe room spinning feel ho rahi hai aur subah se vomit ho raha hai.\nDoctor: Kya aapko koi dard ya headache bhi ho raha hai?\nPatient: Nahi, sirf vertigo aur khansi.\nDoctor: Gravinate ek goli din mein teen dafa, teen din\nDoctor: Aapko khana halka rakhna hoga aur din bhar aaram karna hoga.\nDoctor: Agar symptoms worsen ho jaaye to clinic aa jao.",
+  "patient": {
+    "age": 38,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Dimenhydrinate",
+        "brand": "Gravinate",
+        "strength": null,
+        "dose": "1 tablet",
+        "frequency": "TDS",
+        "duration": "3 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

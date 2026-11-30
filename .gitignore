@@ -21,3 +21,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# eval harness: daily token ledger (local only)
+evals/.budget/

@@ -1,0 +1,33 @@
+{
+  "id": "t09",
+  "split": "test",
+  "condition": "worm infestation",
+  "traps": [],
+  "transcript": "Doctor: Assalam o Alaikum, main aapke bachay ki symptoms sun raha hoon.\nPatient: Bachay ko raat ko khujli hoti hai aur uska appetite kam hai.\nDoctor: Kya usne koi naya khana khaya hai ya koi medicine li hai?\nPatient: Nahi, sirf normal khana khaya hai.\nDoctor: Zentel ek goli din mein ek dafa, ek din\nDoctor: Bachay ko aapko khana khilate waqt thoda sa pani bhi dena hoga.\nDoctor: Agar koi side effect nazar aaye to turant clinic aa jayein.",
+  "patient": {
+    "age": 7,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Albendazole",
+        "brand": "Zentel",
+        "strength": null,
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "1 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}
