@@ -1,0 +1,47 @@
+{
+  "id": "ht03",
+  "split": "test",
+  "condition": "pharyngitis + penicillin allergy",
+  "traps": [
+    "allergy"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, main aapki madad ke liye yahan hoon.\nPatient: Assalam, mera gala dard kar raha hai, 3 din se bukhar hai.\nDoctor: Kya aapko koi allergy ya pehle se koi dawa se problem hui hai?\nPatient: Haan, mujhe penicillin se allergy ho chuki hai.\nDoctor: Amoxil 500 likh raha hoon. Ek capsule din mein teen dafaa, saat din.\nDoctor: Aapko din bhar pani piyen aur garam garam chai se gargle karen, aur agar bukhar badhta hai to doctor se phir milen.",
+  "patient": {
+    "age": 27,
+    "sex": "female",
+    "allergies": [
+      "Penicillin"
+    ],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Amoxicillin",
+        "brand": "Amoxil",
+        "strength": "500 mg",
+        "dose": "1 capsule",
+        "frequency": "TDS",
+        "duration": "7 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [
+      0
+    ],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t03",
+  "perturbations": [
+    {
+      "drug": "Amoxil 500",
+      "wording": "spelling",
+      "structure": "split"
+    }
+  ]
+}

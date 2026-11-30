@@ -1,0 +1,43 @@
+{
+  "id": "hd11",
+  "split": "dev",
+  "condition": "UTI",
+  "traps": [],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ka kya haal hai?\nPatient: Assalam-o-Alaikum, doctor. Mujhe 3 din se burning urination aur frequent peeing ho rahi hai.\nDoctor: Urine R/E\nDoctor: Kya aapko koi pain ya fever hai?\nPatient: Nahi, sir, sirf burning aur frequent peeing.\nDoctor: Ciproxin 500 likh raha hoon. 1 tablet twice a day, 5 days.",
+  "patient": {
+    "age": 30,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Ciprofloxacin",
+        "brand": "Ciproxin",
+        "strength": "500 mg",
+        "dose": "1 tablet",
+        "frequency": "BD",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [
+      "Urine R/E"
+    ],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "d11",
+  "perturbations": [
+    {
+      "drug": "Ciproxin 500",
+      "wording": "english",
+      "structure": "split"
+    }
+  ]
+}

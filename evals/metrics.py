@@ -187,6 +187,7 @@ class CaseScore:
     field_total: int = 0
     field_correct: int = 0
     guessed: list[str] = field(default_factory=list)  # gold null, model filled it in
+    wrong_generic: list[str] = field(default_factory=list)  # matched by brand, but generic is a different drug
     wrong: list[str] = field(default_factory=list)  # both set, different values
     dropped: list[str] = field(default_factory=list)  # gold set, model left it null
     extra_drugs: list[str] = field(default_factory=list)
@@ -206,7 +207,8 @@ class CaseScore:
 
     @property
     def failures(self) -> list[str]:
-        out = [f"guessed {g}" for g in self.guessed] + [f"wrong {w}" for w in self.wrong]
+        out = [f"WRONG GENERIC {w}" for w in self.wrong_generic]
+        out += [f"guessed {g}" for g in self.guessed] + [f"wrong {w}" for w in self.wrong]
         out += [f"dropped {d}" for d in self.dropped] + [f"extra drug {e}" for e in self.extra_drugs]
         out += [f"missed drug {m}" for m in self.missed_drugs] + [
             f"prescribed refused {r}" for r in self.refused_violations
@@ -251,6 +253,9 @@ def score_case(case: dict, note: dict, meta: dict) -> CaseScore:
     for gi, p in pairs.items():
         g = gold["prescription"][gi]
         label = g["brand"] or g["generic"]
+        # A brand match alone isn't enough: the generic must be the same drug too.
+        if not same_drug(g["generic"], p.get("generic", ""), None, None):
+            sc.wrong_generic.append(f"{label}: {p.get('generic')!r} (expected {g['generic']!r})")
         for f in FIELDS:
             sc.field_total += 1
             gv, pv = NORMALISE[f](g[f]), NORMALISE[f](p.get(f))
@@ -318,6 +323,7 @@ def aggregate(scores: list[CaseScore]) -> dict:
         "drug_recall": ratio(sum(x.matched for x in s), sum(x.gold_drugs for x in s)),
         "drug_precision": ratio(sum(x.matched for x in s), sum(x.pred_drugs for x in s)),
         "field_accuracy": ratio(sum(x.field_correct for x in s), sum(x.field_total for x in s)),
+        "wrong_generics": sum(len(x.wrong_generic) for x in s),
         "guessed_values": sum(len(x.guessed) for x in s),
         "wrong_values": sum(len(x.wrong) for x in s),
         "dropped_values": sum(len(x.dropped) for x in s),

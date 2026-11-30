@@ -1,0 +1,44 @@
+{
+  "id": "ht12",
+  "split": "test",
+  "condition": "iron deficiency anaemia",
+  "traps": [],
+  "transcript": "Doctor: Aap ka naam kya hai?\nPatient: Mera naam Aisha hai.\nDoctor: Aap ko kya masla hai?\nPatient: Mujhe thakan, chakkar aana, aur heavy periods ho rahe hain.\nDoctor: CBC\nDoctor: Serum ferritin\nDoctor: Fefol 1 capsule once a day, khane ke baad\nPatient: Kitne din leni hai?\nDoctor: 1 month.",
+  "patient": {
+    "age": 29,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Ferrous sulfate + Folic acid",
+        "brand": "Fefol",
+        "strength": null,
+        "dose": "1 capsule",
+        "frequency": "OD",
+        "duration": "1 month"
+      }
+    ],
+    "investigations": [
+      "CBC",
+      "Serum ferritin"
+    ],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t12",
+  "perturbations": [
+    {
+      "drug": "Fefol",
+      "wording": "english",
+      "structure": "interrupt"
+    }
+  ]
+}

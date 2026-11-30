@@ -1,0 +1,41 @@
+{
+  "id": "ht23",
+  "split": "test",
+  "condition": "otitis media",
+  "traps": [],
+  "transcript": "Doctor: Assalam o Alaikum, aap ke bachay ka kaun sa dard mehsoos ho raha hai?\nPatient: Baccha ka eard pain hai, fever bhi hai, aur woh apna eard khinchta rehta hai.\nDoctor: Kya aapko lagta hai ke uska eard infected hai?\nPatient: Haan, lagta hai.\nDoctor: Acha, toh Augmentin syrup ek chamcha subha sham, saat din\nDoctor: Bacche ko aapko ghar par rest karna hoga, aur doctor ke paas 48 ghante ke andar le jaana hoga.",
+  "patient": {
+    "age": 5,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Amoxicillin + Clavulanic acid",
+        "brand": "Augmentin",
+        "strength": null,
+        "dose": "5 ml",
+        "frequency": "BD",
+        "duration": "7 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t23",
+  "perturbations": [
+    {
+      "drug": "Augmentin syrup",
+      "wording": "spelling",
+      "structure": "correction"
+    }
+  ]
+}

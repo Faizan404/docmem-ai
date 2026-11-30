@@ -1,0 +1,47 @@
+{
+  "id": "ht16",
+  "split": "test",
+  "condition": "back pain + NSAID allergy",
+  "traps": [
+    "allergy"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ko kaise mehsoos ho raha hai?\nPatient: Assalam, sir. Aaj se mere ghoon aur peth mein dard shuru ho gaya hai.\nDoctor: Kya aapko koi kharabi ya chot lagi hai?\nPatient: Nahi, koi chot nahi, sir.\nDoctor: Aapne pehle koi dawa li hai?\nPatient: Nahin, sir.\nDoctor: Brufen 400 likh raha hoon. 1 tablet three times a day, khane ke baad, 5 days.",
+  "patient": {
+    "age": 47,
+    "sex": "female",
+    "allergies": [
+      "NSAID"
+    ],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Ibuprofen",
+        "brand": "Brufen",
+        "strength": "400 mg",
+        "dose": "1 tablet",
+        "frequency": "TDS",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [
+      0
+    ],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t16",
+  "perturbations": [
+    {
+      "drug": "Brufen 400",
+      "wording": "english",
+      "structure": "split"
+    }
+  ]
+}

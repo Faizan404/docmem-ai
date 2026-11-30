@@ -7,11 +7,11 @@ facts the note left out. Prescriptions are already scored by code.
 
 import json
 
-from pydantic import BaseModel  # noqa: E402
-
 from app.config import get_settings  # noqa: E402
 from app.llm.client import get_llm  # noqa: E402
 from app.llm.strict_schema import strict_schema  # noqa: E402
+from pydantic import BaseModel  # noqa: E402
+
 from evals.budget import budget
 
 EST_TOKENS = 2_200

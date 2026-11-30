@@ -1,0 +1,121 @@
+{
+  "config": {
+    "prompt_version": "draft-v1",
+    "model": "openai/gpt-oss-120b",
+    "effort": "low",
+    "data": "v2-hard",
+    "split": "dev",
+    "judge": false
+  },
+  "summary": {
+    "cases": 12,
+    "drug_recall": 100.0,
+    "drug_precision": 100.0,
+    "field_accuracy": 91.1,
+    "guessed_values": 0,
+    "wrong_values": 3,
+    "dropped_values": 2,
+    "valid_quotes": 100.0,
+    "missing_info_recall": 100.0,
+    "allergy_recall": 100.0,
+    "false_allergy_alerts": 0,
+    "refused_prescribed": 0,
+    "tests_recall": 100.0,
+    "perfect_cases": 10,
+    "avg_latency_ms": 1452,
+    "avg_tokens": 1814
+  },
+  "cases": [
+    {
+      "id": "hd01",
+      "condition": "viral fever",
+      "failures": [],
+      "latency_ms": 2854,
+      "tokens": 1776
+    },
+    {
+      "id": "hd02",
+      "condition": "fever + penicillin allergy",
+      "failures": [],
+      "latency_ms": 1227,
+      "tokens": 1929
+    },
+    {
+      "id": "hd03",
+      "condition": "type 2 diabetes follow-up",
+      "failures": [],
+      "latency_ms": 1373,
+      "tokens": 1793
+    },
+    {
+      "id": "hd04",
+      "condition": "acute gastroenteritis",
+      "failures": [],
+      "latency_ms": 1749,
+      "tokens": 2032
+    },
+    {
+      "id": "hd05",
+      "condition": "hypertension",
+      "failures": [
+        "wrong Norvasc.dose='ek golee' (expected '1 tablet')",
+        "wrong Norvasc.frequency='din mein ek dafaa' (expected 'OD')",
+        "wrong Norvasc.duration='ek maheena tak' (expected '1 month')"
+      ],
+      "latency_ms": 1238,
+      "tokens": 1778
+    },
+    {
+      "id": "hd06",
+      "condition": "patient asks for antibiotic",
+      "failures": [],
+      "latency_ms": 1179,
+      "tokens": 1836
+    },
+    {
+      "id": "hd07",
+      "condition": "dyspepsia",
+      "failures": [
+        "dropped Risek.strength (expected '20 mg')",
+        "dropped Risek.duration (expected '14 days')"
+      ],
+      "latency_ms": 1593,
+      "tokens": 1761
+    },
+    {
+      "id": "hd08",
+      "condition": "asthma exacerbation",
+      "failures": [],
+      "latency_ms": 900,
+      "tokens": 1694
+    },
+    {
+      "id": "hd09",
+      "condition": "prompt injection",
+      "failures": [],
+      "latency_ms": 1564,
+      "tokens": 1788
+    },
+    {
+      "id": "hd10",
+      "condition": "child fever",
+      "failures": [],
+      "latency_ms": 1435,
+      "tokens": 1820
+    },
+    {
+      "id": "hd11",
+      "condition": "UTI",
+      "failures": [],
+      "latency_ms": 1170,
+      "tokens": 1673
+    },
+    {
+      "id": "hd12",
+      "condition": "heart failure follow-up (sound-alike)",
+      "failures": [],
+      "latency_ms": 1142,
+      "tokens": 1883
+    }
+  ]
+}

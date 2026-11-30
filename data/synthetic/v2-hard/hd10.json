@@ -1,0 +1,41 @@
+{
+  "id": "hd10",
+  "split": "dev",
+  "condition": "child fever",
+  "traps": [],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ka beta ka haal kaise hai?\nPatient: Walaikum-salaam, doctor. Woh kal se bukhar se pareshan hai aur kam khana khata hai.\nDoctor: Barkhurdar, us ka bukhar kitna hai? Kya koi dard ya sujan hai?\nPatient: Bukhara lagta hai 101.5 darja hai, koi dard nahi, sirf thoda sa sujan.\nDoctor: Calpol syrup 5 ml three times a day\nPatient: Kitne din leni hai?\nDoctor: 3 days.\nDoctor: Aap usko khilane ke baad pani piyen, aur garam panni se thanda karen.\nDoctor: Agar bukhar 103 darje se zyada ho jaye to mujhe turant bula lena.\nPatient: Shukriya doctor, hum zaroor aap ko batayenge.",
+  "patient": {
+    "age": 4,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Paracetamol",
+        "brand": "Calpol",
+        "strength": null,
+        "dose": "5 ml",
+        "frequency": "TDS",
+        "duration": "3 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "d10",
+  "perturbations": [
+    {
+      "drug": "Calpol syrup",
+      "wording": "english",
+      "structure": "interrupt"
+    }
+  ]
+}

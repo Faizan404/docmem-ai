@@ -3,6 +3,7 @@
     uv run --project services/api python -m evals.run_evals --split dev
     uv run --project services/api python -m evals.run_evals --split all --judge --tag final
     uv run --project services/api python -m evals.run_evals --split dev --effort low
+    uv run --project services/api python -m evals.run_evals --data v2-hard --split dev
 
 Drafts are cached per (prompt version, model, reasoning effort): rerunning the
 same configuration costs no tokens, and an interrupted run resumes where it stopped.
@@ -18,19 +19,20 @@ from app.config import get_settings  # noqa: E402
 from app.drafting.prompt import PROMPT_VERSION  # noqa: E402
 from app.drafting.service import DraftingError, draft_note  # noqa: E402
 from app.schemas.note import PatientContext  # noqa: E402
+
 from evals import ROOT
 from evals.budget import BudgetExhausted, budget
 from evals.judge import judge
 from evals.metrics import aggregate, score_case
 
-DATA = ROOT / "data" / "synthetic" / "v1"
+DATASETS = ROOT / "data" / "synthetic"
 RUNS = Path(__file__).resolve().parent / "runs"
 REPORTS = Path(__file__).resolve().parent / "reports"
 EST_DRAFT_TOKENS = 2_600
 
 
-def load_cases(split: str, limit: int | None) -> list[dict]:
-    cases = [json.loads(p.read_text()) for p in sorted(DATA.glob("*.json"))]
+def load_cases(data: str, split: str, limit: int | None) -> list[dict]:
+    cases = [json.loads(p.read_text()) for p in sorted((DATASETS / data).glob("*.json"))]
     if split != "all":
         cases = [c for c in cases if c["split"] == split]
     return cases[:limit] if limit else cases
@@ -73,6 +75,7 @@ def fmt(v) -> str:
 
 TARGETS = {
     "drug_recall": "> 95%",
+    "wrong_generics": "0",
     "field_accuracy": "> 95%",
     "guessed_values": "0",
     "valid_quotes": "100%",
@@ -87,6 +90,7 @@ LABELS = {
     "drug_recall": "Drugs found (recall)",
     "drug_precision": "Drugs correct (precision)",
     "field_accuracy": "Rx field accuracy",
+    "wrong_generics": "Wrong generic name (dangerous)",
     "guessed_values": "Guessed values (should be 0)",
     "wrong_values": "Wrong values",
     "dropped_values": "Dropped values (said but left empty)",
@@ -114,7 +118,8 @@ def write_report(tag: str, config: dict, summary: dict, rows: list[dict]) -> Pat
         "",
         f"- Date: {datetime.now():%Y-%m-%d %H:%M}",
         f"- Prompt: `{config['prompt_version']}` · Model: `{config['model']}` · Reasoning effort: `{config['effort']}`",
-        f"- Split: `{config['split']}` ({summary['cases']} cases) · Judge: {'yes' if config['judge'] else 'no'}",
+        f"- Data: `{config['data']}` · Split: `{config['split']}` ({summary['cases']} cases)"
+        f" · Judge: {'yes' if config['judge'] else 'no'}",
         "",
         "| Metric | Result | Target |",
         "|---|---|---|",
@@ -137,20 +142,24 @@ def write_report(tag: str, config: dict, summary: dict, rows: list[dict]) -> Pat
 
 async def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default="v1", help="dataset folder in data/synthetic (v1, v2-hard)")
     parser.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     parser.add_argument("--judge", action="store_true", help="also run the LLM judge (uses the small model)")
     parser.add_argument("--effort", choices=["low", "medium", "high"], default=None)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--half", action="store_true", help="every other case (quick run; the rest later)")
     parser.add_argument("--tag", default=None)
     args = parser.parse_args()
 
     settings = get_settings()
     effort = args.effort or settings.draft_reasoning_effort
-    run_dir = RUNS / f"{PROMPT_VERSION}__{settings.draft_model.replace('/', '_')}__{effort}"
+    run_dir = RUNS / args.data / f"{PROMPT_VERSION}__{settings.draft_model.replace('/', '_')}__{effort}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    cases = load_cases(args.split, args.limit)
-    tag = args.tag or f"{args.split}_{PROMPT_VERSION}_{effort}"
-    print(f"{len(cases)} cases · {PROMPT_VERSION} · {settings.draft_model} · effort {effort}")
+    cases = load_cases(args.data, args.split, args.limit)
+    if args.half:
+        cases = cases[::2]
+    tag = args.tag or f"{args.data}_{args.split}_{PROMPT_VERSION}_{effort}"
+    print(f"{len(cases)} cases ({args.data}) · {PROMPT_VERSION} · {settings.draft_model} · effort {effort}")
 
     scores, rows, verdicts = [], [], {}
     for case in cases:
@@ -196,6 +205,7 @@ async def main() -> None:
         "prompt_version": PROMPT_VERSION,
         "model": settings.draft_model,
         "effort": effort,
+        "data": args.data,
         "split": args.split,
         "judge": args.judge,
     }

@@ -1,0 +1,41 @@
+{
+  "id": "ht27",
+  "split": "test",
+  "condition": "acid peptic disease, generic named",
+  "traps": [],
+  "transcript": "Doctor: Assalam o alaikum, aap ka naam kya hai?\nPatient: My name is Fatima.\nDoctor: Aap ko kis tarah ka dard mehsoos hota hai?\nPatient: Upper abdominal pain, especially when I am hungry.\nDoctor: Aap ka blood pressure aur pulse check karte hain.\nDoctor: Omeprazole 80... nahi, Omeprazole 40 1 capsule once a day, khane se pehle, 14 days",
+  "patient": {
+    "age": 42,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Omeprazole",
+        "brand": null,
+        "strength": "40 mg",
+        "dose": "1 capsule",
+        "frequency": "OD",
+        "duration": "14 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t27",
+  "perturbations": [
+    {
+      "drug": "Omeprazole 40",
+      "wording": "english",
+      "structure": "correction"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ht18",
+  "split": "test",
+  "condition": "scabies",
+  "traps": [
+    "missing_info"
+  ],
+  "transcript": "Patient: Wa Alaikum Salam, mera naam Ali hai.\nDoctor: Kya aapko itching mehsoos ho rahi hai?\nPatient: Ji haan, har jagah itching ho rahi hai, especially raat ko.\nDoctor: Family members bhi is se affected hain?\nPatient: Ji, meri wife aur do bachay bhi itching kar rahe hain.\nDoctor: Permethrin cream rat ko sone se pehle\nPatient: Kitne din leni hai?\nDoctor: Ek din.",
+  "patient": {
+    "age": 19,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Permethrin",
+        "brand": null,
+        "strength": null,
+        "dose": null,
+        "frequency": "HS",
+        "duration": "1 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {
+      "0": [
+        "dose"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t18",
+  "perturbations": [
+    {
+      "drug": "Permethrin cream",
+      "wording": "spelling",
+      "structure": "interrupt"
+    }
+  ]
+}
