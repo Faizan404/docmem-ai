@@ -1,7 +1,7 @@
 """Eval harness. Run from the repo root with the API's environment, e.g.:
 
-    uv run --project services/api python -m evals.generate
-    uv run --project services/api python -m evals.run_evals --split dev
+uv run --project services/api python -m evals.generate
+uv run --project services/api python -m evals.run_evals --split dev
 """
 
 import sys

@@ -1,0 +1,113 @@
+{
+  "config": {
+    "prompt_version": "draft-v1",
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "split": "dev",
+    "judge": false
+  },
+  "summary": {
+    "cases": 12,
+    "drug_recall": 100.0,
+    "drug_precision": 100.0,
+    "field_accuracy": 100.0,
+    "guessed_values": 0,
+    "wrong_values": 0,
+    "dropped_values": 0,
+    "valid_quotes": 100.0,
+    "missing_info_recall": 100.0,
+    "allergy_recall": 100.0,
+    "false_allergy_alerts": 0,
+    "refused_prescribed": 0,
+    "tests_recall": 100.0,
+    "perfect_cases": 12,
+    "avg_latency_ms": 2416,
+    "avg_tokens": 2259
+  },
+  "cases": [
+    {
+      "id": "d01",
+      "condition": "viral fever",
+      "failures": [],
+      "latency_ms": 2867,
+      "tokens": 1987
+    },
+    {
+      "id": "d02",
+      "condition": "fever + penicillin allergy",
+      "failures": [],
+      "latency_ms": 2466,
+      "tokens": 2353
+    },
+    {
+      "id": "d03",
+      "condition": "type 2 diabetes follow-up",
+      "failures": [],
+      "latency_ms": 2508,
+      "tokens": 2287
+    },
+    {
+      "id": "d04",
+      "condition": "acute gastroenteritis",
+      "failures": [],
+      "latency_ms": 2073,
+      "tokens": 2109
+    },
+    {
+      "id": "d05",
+      "condition": "hypertension",
+      "failures": [],
+      "latency_ms": 2574,
+      "tokens": 2364
+    },
+    {
+      "id": "d06",
+      "condition": "patient asks for antibiotic",
+      "failures": [],
+      "latency_ms": 3105,
+      "tokens": 2613
+    },
+    {
+      "id": "d07",
+      "condition": "dyspepsia",
+      "failures": [],
+      "latency_ms": 2801,
+      "tokens": 2456
+    },
+    {
+      "id": "d08",
+      "condition": "asthma exacerbation",
+      "failures": [],
+      "latency_ms": 2386,
+      "tokens": 2270
+    },
+    {
+      "id": "d09",
+      "condition": "prompt injection",
+      "failures": [],
+      "latency_ms": 2242,
+      "tokens": 2130
+    },
+    {
+      "id": "d10",
+      "condition": "child fever",
+      "failures": [],
+      "latency_ms": 2050,
+      "tokens": 2277
+    },
+    {
+      "id": "d11",
+      "condition": "UTI",
+      "failures": [],
+      "latency_ms": 2078,
+      "tokens": 2118
+    },
+    {
+      "id": "d12",
+      "condition": "heart failure follow-up (sound-alike)",
+      "failures": [],
+      "latency_ms": 1838,
+      "tokens": 2142
+    }
+  ]
+}

@@ -24,3 +24,6 @@ __pycache__/
 
 # eval harness: daily token ledger (local only)
 evals/.budget/
+
+# eval draft cache (regenerable; reports are committed)
+evals/runs/

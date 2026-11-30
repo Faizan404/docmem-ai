@@ -13,12 +13,11 @@ import asyncio
 import json
 import re
 
+from app.config import get_settings  # noqa: E402  (path set up by evals/__init__)
+from app.llm.client import get_llm  # noqa: E402
 from evals import ROOT
 from evals.budget import BudgetExhausted, budget
 from evals.specs import CASES, Case
-
-from app.config import get_settings  # noqa: E402  (path set up by evals/__init__)
-from app.llm.client import get_llm  # noqa: E402
 
 OUT_DIR = ROOT / "data" / "synthetic" / "v1"
 EST_TOKENS = 1_800
@@ -31,7 +30,10 @@ SCHEMA = {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"speaker": {"type": "string", "enum": ["Doctor", "Patient"]}, "text": {"type": "string"}},
+                "properties": {
+                    "speaker": {"type": "string", "enum": ["Doctor", "Patient"]},
+                    "text": {"type": "string"},
+                },
                 "required": ["speaker", "text"],
                 "additionalProperties": False,
             },
@@ -59,7 +61,11 @@ many days. Do not add timing or duration that is not in the required phrase.
 
 
 def build_prompt(case: Case, feedback: str | None) -> str:
-    who = f"{case.age}-year-old {case.sex}" if case.age >= 13 else f"{case.age}-year-old child (parent speaks for them)"
+    who = (
+        f"{case.age}-year-old {case.sex}"
+        if case.age >= 13
+        else f"{case.age}-year-old child (parent speaks for them)"
+    )
     parts = [
         f"Patient: {who}. Condition: {case.condition}.",
         "Things the patient reports: " + "; ".join(case.facts) + ".",
@@ -91,7 +97,9 @@ FIELD_WORDS = {
 _N = r"(ek|do|teen|char|paanch|saat|das|\d+)"
 # Frequency counts anywhere, or durations that aren't history ("4 din se" = for the past 4 days)
 # or follow-up advice ("2 hafte baad" = after 2 weeks).
-TIMING = re.compile(rf"\b{_N}\s+(dafa|bar|baar|waqt)\b|\b{_N}\s+(din|hafte|hafta|mahine|mahina)\b(?!\s+(se|baad)\b)")
+TIMING = re.compile(
+    rf"\b{_N}\s+(dafa|bar|baar|waqt)\b|\b{_N}\s+(din|hafte|hafta|mahine|mahina)\b(?!\s+(se|baad)\b)"
+)
 
 
 def check(case: Case, lines: list[dict]) -> list[str]:
@@ -113,7 +121,9 @@ def check(case: Case, lines: list[dict]) -> list[str]:
                 continue
             words = [w for ws in FIELD_WORDS.values() for w in ws if re.search(rf"\b{w}\b", t.lower())]
             if words:
-                problems.append(f'"{r.spoken.split()[0]}" appears again with instructions ({", ".join(words)}): "{t}"')
+                problems.append(
+                    f'"{r.spoken.split()[0]}" appears again with instructions ({", ".join(words)}): "{t}"'
+                )
         # Nothing the spec leaves unsaid may appear around the phrase.
         rest = holders[0]
         for p in phrases:
@@ -121,7 +131,9 @@ def check(case: Case, lines: list[dict]) -> list[str]:
         for missing in r.missing():
             hits = [w for w in FIELD_WORDS[missing] if re.search(rf"\b{w}\b", rest.lower())]
             if hits:
-                problems.append(f'The line with "{r.spoken}" adds {missing} words ({", ".join(hits)}); remove them.')
+                problems.append(
+                    f'The line with "{r.spoken}" adds {missing} words ({", ".join(hits)}); remove them.'
+                )
 
     # Timing advice outside the prescriptions ("din mein do bar ...") would make the answer key unclear.
     for d in doctor:
@@ -153,8 +165,14 @@ async def generate_case(case: Case) -> dict:
         kwargs = {"name": "generate_case", "metadata": {"case": case.id}} if settings.tracing_enabled else {}
         resp = await get_llm().chat.completions.create(
             model=model,
-            messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": build_prompt(case, feedback)}],
-            response_format={"type": "json_schema", "json_schema": {"name": "consultation", "schema": SCHEMA, "strict": True}},
+            messages=[
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": build_prompt(case, feedback)},
+            ],
+            response_format={
+                "type": "json_schema",
+                "json_schema": {"name": "consultation", "schema": SCHEMA, "strict": True},
+            },
             temperature=0.7,
             reasoning_effort="low",
             **kwargs,
@@ -169,8 +187,12 @@ async def generate_case(case: Case) -> dict:
                 "condition": case.condition,
                 "traps": case.traps,
                 "transcript": "\n".join(f"{line['speaker']}: {line['text'].strip()}" for line in lines),
-                "patient": {"age": case.age, "sex": case.sex, "allergies": case.allergies,
-                            "chronicConditions": case.chronic},
+                "patient": {
+                    "age": case.age,
+                    "sex": case.sex,
+                    "allergies": case.allergies,
+                    "chronicConditions": case.chronic,
+                },
                 "gold": case.gold(),
                 "generator": {"model": model, "attempts": attempt},
             }

@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     draft_model: str = "openai/gpt-oss-120b"
     # Fast checks and LLM-as-judge.
     judge_model: str = "openai/gpt-oss-20b"
+    # gpt-oss reasoning budget: "low" | "medium" | "high". Lower = fewer tokens, faster.
+    draft_reasoning_effort: str = "medium"
 
     database_url: str = Field(validation_alias=AliasChoices("DATABASE_URL"))
 

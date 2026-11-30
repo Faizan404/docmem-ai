@@ -19,5 +19,6 @@ def get_llm() -> AsyncOpenAI:
     if settings.tracing_enabled:
         from langfuse.openai import AsyncOpenAI as TracedAsyncOpenAI
 
-        return TracedAsyncOpenAI(api_key=settings.groq_api_key, base_url=settings.llm_base_url)
-    return AsyncOpenAI(api_key=settings.groq_api_key, base_url=settings.llm_base_url)
+        return TracedAsyncOpenAI(api_key=settings.groq_api_key, base_url=settings.llm_base_url, max_retries=4)
+    # Retries back off and honour Groq's retry-after on 429 (rate limited) responses.
+    return AsyncOpenAI(api_key=settings.groq_api_key, base_url=settings.llm_base_url, max_retries=4)

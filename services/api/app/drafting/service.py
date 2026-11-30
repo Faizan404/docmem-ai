@@ -37,7 +37,9 @@ class DraftResult:
     total_tokens: int | None
 
 
-async def call_llm(transcript: str, patient: PatientContext) -> tuple[LLMDraft, str, int | None]:
+async def call_llm(
+    transcript: str, patient: PatientContext, reasoning_effort: str | None = None
+) -> tuple[LLMDraft, str, int | None]:
     settings = get_settings()
     kwargs: dict = {}
     if settings.tracing_enabled:
@@ -54,6 +56,7 @@ async def call_llm(transcript: str, patient: PatientContext) -> tuple[LLMDraft, 
             "json_schema": {"name": "clinical_note", "schema": DRAFT_SCHEMA, "strict": True},
         },
         temperature=0,
+        reasoning_effort=reasoning_effort or settings.draft_reasoning_effort,
         **kwargs,
     )
     content = response.choices[0].message.content or ""
@@ -152,9 +155,11 @@ def ground(draft: LLMDraft, transcript: str, patient: PatientContext) -> Clinica
     )
 
 
-async def draft_note(transcript: str, patient: PatientContext) -> DraftResult:
+async def draft_note(
+    transcript: str, patient: PatientContext, reasoning_effort: str | None = None
+) -> DraftResult:
     started = time.perf_counter()
-    draft, model, tokens = await call_llm(transcript, patient)
+    draft, model, tokens = await call_llm(transcript, patient, reasoning_effort)
     note = ground(draft, transcript, patient)
     return DraftResult(
         note=note,
