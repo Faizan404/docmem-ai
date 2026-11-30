@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # Fast checks and LLM-as-judge.
     judge_model: str = "openai/gpt-oss-20b"
     # gpt-oss reasoning budget: "low" | "medium" | "high". Lower = fewer tokens, faster.
-    draft_reasoning_effort: str = "medium"
+    draft_reasoning_effort: str = "low"  # evals: same accuracy as medium, ~40% faster
 
     database_url: str = Field(validation_alias=AliasChoices("DATABASE_URL"))
 

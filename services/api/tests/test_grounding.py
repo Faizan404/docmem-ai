@@ -135,3 +135,33 @@ def test_strict_schema_requires_every_field_and_has_no_refs():
     item = schema["properties"]["prescription"]["items"]
     assert item["additionalProperties"] is False
     assert set(item["required"]) == set(item["properties"])
+
+
+# --- brand dictionary --------------------------------------------------------
+
+
+def test_known_brand_overrides_a_wrong_generic():
+    note = ground(
+        draft(rx(generic="Risedronate", brand="Risek", quote="Panadol 500 do goli din mein teen dafa")),
+        TRANSCRIPT,
+        PatientContext(),
+    )
+    assert note.prescription[0].generic == "Omeprazole"
+
+
+def test_brand_written_in_the_generic_field_is_fixed():
+    note = ground(draft(rx(generic="Rigix", brand=None)), TRANSCRIPT, PatientContext())
+    assert (note.prescription[0].brand, note.prescription[0].generic) == ("Rigix", "Cetirizine")
+
+
+def test_unknown_brand_asks_doctor_to_confirm_generic():
+    note = ground(draft(rx(generic="Something", brand="Zzzbrand")), TRANSCRIPT, PatientContext())
+    assert any("isn't in the drug list" in a.message for a in note.alerts)
+
+
+def test_form_words_are_ignored_in_brand_lookup():
+    from app.safety.brands import generic_for
+
+    assert generic_for("Augmentin syrup") == "Amoxicillin + Clavulanic acid"
+    assert generic_for("Septran DS") == "Co-trimoxazole"
+    assert generic_for("Tobrex eye drops") == "Tobramycin"

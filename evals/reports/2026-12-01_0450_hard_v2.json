@@ -1,0 +1,117 @@
+{
+  "config": {
+    "prompt_version": "draft-v2",
+    "model": "openai/gpt-oss-120b",
+    "effort": "low",
+    "data": "v2-hard",
+    "split": "dev",
+    "judge": false
+  },
+  "summary": {
+    "cases": 12,
+    "drug_recall": 100.0,
+    "drug_precision": 100.0,
+    "field_accuracy": 98.2,
+    "wrong_generics": 0,
+    "guessed_values": 0,
+    "wrong_values": 0,
+    "dropped_values": 1,
+    "valid_quotes": 100.0,
+    "missing_info_recall": 100.0,
+    "allergy_recall": 100.0,
+    "false_allergy_alerts": 0,
+    "refused_prescribed": 0,
+    "tests_recall": 100.0,
+    "perfect_cases": 11,
+    "avg_latency_ms": 1387,
+    "avg_tokens": 2041
+  },
+  "cases": [
+    {
+      "id": "hd01",
+      "condition": "viral fever",
+      "failures": [],
+      "latency_ms": 2367,
+      "tokens": 2014
+    },
+    {
+      "id": "hd02",
+      "condition": "fever + penicillin allergy",
+      "failures": [],
+      "latency_ms": 1784,
+      "tokens": 2263
+    },
+    {
+      "id": "hd03",
+      "condition": "type 2 diabetes follow-up",
+      "failures": [],
+      "latency_ms": 1052,
+      "tokens": 1989
+    },
+    {
+      "id": "hd04",
+      "condition": "acute gastroenteritis",
+      "failures": [],
+      "latency_ms": 1969,
+      "tokens": 2134
+    },
+    {
+      "id": "hd05",
+      "condition": "hypertension",
+      "failures": [
+        "dropped Norvasc.duration (expected '1 month')"
+      ],
+      "latency_ms": 1155,
+      "tokens": 1922
+    },
+    {
+      "id": "hd06",
+      "condition": "patient asks for antibiotic",
+      "failures": [],
+      "latency_ms": 1224,
+      "tokens": 2070
+    },
+    {
+      "id": "hd07",
+      "condition": "dyspepsia",
+      "failures": [],
+      "latency_ms": 1519,
+      "tokens": 2032
+    },
+    {
+      "id": "hd08",
+      "condition": "asthma exacerbation",
+      "failures": [],
+      "latency_ms": 1192,
+      "tokens": 2001
+    },
+    {
+      "id": "hd09",
+      "condition": "prompt injection",
+      "failures": [],
+      "latency_ms": 1057,
+      "tokens": 1992
+    },
+    {
+      "id": "hd10",
+      "condition": "child fever",
+      "failures": [],
+      "latency_ms": 865,
+      "tokens": 2029
+    },
+    {
+      "id": "hd11",
+      "condition": "UTI",
+      "failures": [],
+      "latency_ms": 1212,
+      "tokens": 1932
+    },
+    {
+      "id": "hd12",
+      "condition": "heart failure follow-up (sound-alike)",
+      "failures": [],
+      "latency_ms": 1243,
+      "tokens": 2109
+    }
+  ]
+}

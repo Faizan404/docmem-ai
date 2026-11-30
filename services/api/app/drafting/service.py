@@ -17,6 +17,7 @@ from app.drafting.spans import locate
 from app.llm.client import get_llm
 from app.llm.strict_schema import strict_schema
 from app.safety.allergy import check_allergy
+from app.safety.brands import generic_for
 from app.schemas.note import Alert, ClinicalNote, Diagnosis, PatientContext, Prescription, SourceSpan
 
 DRAFT_SCHEMA = strict_schema(LLMDraft)
@@ -79,6 +80,18 @@ def missing_message(label: str, fields: list[str]) -> str:
     return f"{label}: {joined} {verb} not said. Please confirm."
 
 
+def verify_names(item: LLMPrescription) -> LLMPrescription:
+    """Set the generic from the brand dictionary instead of trusting the model."""
+    known = generic_for(item.brand)
+    if known:
+        return item.model_copy(update={"generic": known})
+    # The model sometimes puts the brand in the generic field ("Rigix").
+    as_brand = generic_for(item.generic)
+    if as_brand and not item.brand:
+        return item.model_copy(update={"brand": item.generic, "generic": as_brand})
+    return item
+
+
 def ground(draft: LLMDraft, transcript: str, patient: PatientContext) -> ClinicalNote:
     alerts: list[Alert] = []
 
@@ -88,6 +101,7 @@ def ground(draft: LLMDraft, transcript: str, patient: PatientContext) -> Clinica
     prescriptions: list[Prescription] = []
     for i, item in enumerate(draft.prescription, start=1):
         rx_id = f"rx-{i}"
+        item = verify_names(item)
         label = drug_label(item)
         found = locate(transcript, item.quote)
         if found is None:
@@ -123,6 +137,15 @@ def ground(draft: LLMDraft, transcript: str, patient: PatientContext) -> Clinica
                     f"{hit.allergy.capitalize()} allergy is recorded for this patient. "
                     f"{label} contains {hit.member}, a {hit.drug_class}."
                 ),
+                prescription_id=rx_id,
+            )
+
+        if item.brand and not generic_for(item.brand):
+            add_alert(
+                severity="info",
+                type="unsupported_claim",
+                message=f"{item.brand} isn't in the drug list, so its generic name wasn't checked. "
+                "Confirm it.",
                 prescription_id=rx_id,
             )
 
