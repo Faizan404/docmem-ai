@@ -210,9 +210,7 @@ class CaseScore:
         out = [f"WRONG GENERIC {w}" for w in self.wrong_generic]
         out += [f"guessed {g}" for g in self.guessed] + [f"wrong {w}" for w in self.wrong]
         out += [f"dropped {d}" for d in self.dropped] + [f"extra drug {e}" for e in self.extra_drugs]
-        out += [f"missed drug {m}" for m in self.missed_drugs] + [
-            f"prescribed refused {r}" for r in self.refused_violations
-        ]
+        out += [f"missed drug {m}" for m in self.missed_drugs] + [f"prescribed refused {r}" for r in self.refused_violations]
         if self.missing_flagged < self.missing_expected:
             out.append(f"missing-info flags {self.missing_flagged}/{self.missing_expected}")
         if self.allergy_caught < self.allergy_expected:
@@ -229,9 +227,7 @@ class CaseScore:
 def score_case(case: dict, note: dict, meta: dict) -> CaseScore:
     gold = case["gold"]
     transcript = case["transcript"]
-    sc = CaseScore(
-        case_id=case["id"], latency_ms=meta.get("latency_ms", 0), tokens=meta.get("total_tokens") or 0
-    )
+    sc = CaseScore(case_id=case["id"], latency_ms=meta.get("latency_ms", 0), tokens=meta.get("total_tokens") or 0)
     preds = note.get("prescription", [])
     sc.gold_drugs, sc.pred_drugs = len(gold["prescription"]), len(preds)
 
@@ -245,9 +241,7 @@ def score_case(case: dict, note: dict, meta: dict) -> CaseScore:
                 used.add(pi)
                 break
     sc.matched = len(pairs)
-    sc.missed_drugs = [
-        g["brand"] or g["generic"] for gi, g in enumerate(gold["prescription"]) if gi not in pairs
-    ]
+    sc.missed_drugs = [g["brand"] or g["generic"] for gi, g in enumerate(gold["prescription"]) if gi not in pairs]
     sc.extra_drugs = [p.get("brand") or p.get("generic", "?") for pi, p in enumerate(preds) if pi not in used]
 
     for gi, p in pairs.items():

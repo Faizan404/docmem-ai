@@ -14,7 +14,8 @@ from pydantic import BaseModel  # noqa: E402
 
 from evals.budget import budget
 
-EST_TOKENS = 2_200
+EST_TOKENS = 2_400
+JUDGE_VERSION = "judge-v2"  # v1 saw only the prose, not the prescription or alerts
 
 SYSTEM = """\
 You check clinical notes against the consultation transcript they came from. \
@@ -25,8 +26,10 @@ List:
 (invented symptoms, findings, history, diagnoses stated as certain, or plans).
    A reasonable clinical summary of what was said IS supported. A working \
 diagnosis that follows directly from the stated complaints is supported.
-2. missing: important clinical facts that were said but are absent from the note \
-(key symptoms, durations, findings, tests ordered). Ignore greetings and small talk.
+2. missing: important clinical facts that were said but are absent from the whole \
+note, including its prescription list and alerts (key symptoms, durations, \
+findings, tests ordered). Ignore greetings and small talk. Prescription details \
+listed under Prescription count as documented.
 
 Be strict but fair. Return empty lists if the note is faithful and complete.
 """
@@ -47,6 +50,23 @@ SCHEMA = strict_schema(Verdict)
 
 def prose(note: dict) -> str:
     dx = "; ".join(d["diagnosis"] for d in note.get("assessment", [])) or "(none)"
+    rx = [
+        "  - "
+        + ", ".join(
+            str(v)
+            for v in [
+                r.get("brand") or r["generic"],
+                r.get("generic"),
+                r.get("strength"),
+                r.get("dose"),
+                r.get("frequency"),
+                r.get("duration"),
+            ]
+            if v
+        )
+        for r in note.get("prescription", [])
+    ]
+    alerts = [f"  - {a['severity']}: {a['message']}" for a in note.get("alerts", [])]
     return "\n".join(
         [
             f"Complaint: {note.get('subjective') or '(none)'}",
@@ -54,6 +74,10 @@ def prose(note: dict) -> str:
             f"Assessment: {dx}",
             f"Tests: {', '.join(note.get('investigations', [])) or '(none)'}",
             f"Plan: {note.get('plan') or '(none)'}",
+            "Prescription:",
+            *(rx or ["  (none)"]),
+            "Alerts shown to the doctor:",
+            *(alerts or ["  (none)"]),
         ]
     )
 

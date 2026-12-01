@@ -19,11 +19,26 @@ from evals.specs import CASES, Rx
 SRC = ROOT / "data" / "synthetic" / "v1"
 OUT = ROOT / "data" / "synthetic" / "v2-hard"
 
-EN_FREQ = {"OD": "once a day", "BD": "twice a day", "TDS": "three times a day", "QID": "four times a day",
-           "HS": "at night before sleeping", "PRN": "when needed"}
-SPELLING = [("paanch", "panch"), ("goli", "golee"), ("dafa", "dafaa"), ("subah shaam", "subha sham"),
-            ("raat", "rat"), ("zaroorat", "zarurat"), ("mahina", "maheena"), ("chamach", "chamcha"),
-            ("chaudah", "chodah"), ("hafta", "hafte")]
+EN_FREQ = {
+    "OD": "once a day",
+    "BD": "twice a day",
+    "TDS": "three times a day",
+    "QID": "four times a day",
+    "HS": "at night before sleeping",
+    "PRN": "when needed",
+}
+SPELLING = [
+    ("paanch", "panch"),
+    ("goli", "golee"),
+    ("dafa", "dafaa"),
+    ("subah shaam", "subha sham"),
+    ("raat", "rat"),
+    ("zaroorat", "zarurat"),
+    ("mahina", "maheena"),
+    ("chamach", "chamcha"),
+    ("chaudah", "chodah"),
+    ("hafta", "hafte"),
+]
 
 
 def wording(rx: Rx, style: str) -> dict[str, str | None]:
@@ -36,12 +51,14 @@ def wording(rx: Rx, style: str) -> dict[str, str | None]:
         freq = rx.frequency and EN_FREQ[rx.frequency[0]]
         dur = rx.duration and ("continue rakhein" if rx.duration[0] == "Ongoing" else rx.duration[0])
     elif style == "spelling":
+
         def respell(s: str | None) -> str | None:
             if not s:
                 return s
             for a, b in SPELLING:
                 s = re.sub(rf"\b{a}\b", b, s)
             return s
+
         dose, freq, dur = respell(dose), respell(freq), respell(dur)
     return {"dose": dose, "freq": freq, "dur": dur}
 
@@ -88,10 +105,14 @@ def perturb_case(case_id: str) -> dict:
         idx = next(i for i, line in enumerate(lines) if line.startswith("Doctor:") and rx.phrase in line)
         lines[idx] = lines[idx].replace(rx.phrase, new_text, 1)
         lines[idx + 1 : idx + 1] = extra
-        changes.append({"drug": rx.spoken, "wording": word_style, "structure": struct_style if (
-            struct_style != "interrupt" or extra) else "lead-in"})
-    return {**data, "id": f"h{case_id}", "transcript": "\n".join(lines), "source": case_id,
-            "perturbations": changes}
+        changes.append(
+            {
+                "drug": rx.spoken,
+                "wording": word_style,
+                "structure": struct_style if (struct_style != "interrupt" or extra) else "lead-in",
+            }
+        )
+    return {**data, "id": f"h{case_id}", "transcript": "\n".join(lines), "source": case_id, "perturbations": changes}
 
 
 def main() -> None:

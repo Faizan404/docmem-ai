@@ -67,9 +67,7 @@ class Rx:
     @property
     def phrase(self) -> str:
         """The exact words the doctor says. Must appear verbatim in the transcript."""
-        head = " ".join(
-            p for p in [self.spoken, self.dose and self.dose[1], self.frequency and self.frequency[1]] if p
-        )
+        head = " ".join(p for p in [self.spoken, self.dose and self.dose[1], self.frequency and self.frequency[1]] if p)
         tail = [t for t in [self.timing, self.duration and self.duration[1]] if t]
         return ", ".join([head, *tail])
 

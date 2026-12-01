@@ -1,0 +1,165 @@
+{
+  "config": {
+    "prompt_version": "draft-v2",
+    "model": "openai/gpt-oss-120b",
+    "effort": "low",
+    "data": "v2-hard",
+    "split": "test",
+    "judge": true
+  },
+  "summary": {
+    "cases": 14,
+    "drug_recall": 100.0,
+    "drug_precision": 100.0,
+    "field_accuracy": 98.7,
+    "wrong_generics": 0,
+    "guessed_values": 0,
+    "wrong_values": 1,
+    "dropped_values": 0,
+    "valid_quotes": 100.0,
+    "missing_info_recall": 100.0,
+    "allergy_recall": 100.0,
+    "false_allergy_alerts": 0,
+    "refused_prescribed": 0,
+    "tests_recall": 100.0,
+    "perfect_cases": 13,
+    "avg_latency_ms": 1617,
+    "avg_tokens": 2060,
+    "unsupported_claims": 14,
+    "faithful_cases": 3,
+    "missing_facts": 6
+  },
+  "cases": [
+    {
+      "id": "ht01",
+      "condition": "typhoid",
+      "failures": [
+        "judge: unsupported \"Cefixime\""
+      ],
+      "latency_ms": 2827,
+      "tokens": 2161
+    },
+    {
+      "id": "ht03",
+      "condition": "pharyngitis + penicillin allergy",
+      "failures": [
+        "judge: unsupported \"Assessment: Acute pharyngitis\""
+      ],
+      "latency_ms": 1020,
+      "tokens": 1965
+    },
+    {
+      "id": "ht05",
+      "condition": "GERD (sound-alike)",
+      "failures": [],
+      "latency_ms": 1391,
+      "tokens": 1995
+    },
+    {
+      "id": "ht07",
+      "condition": "diabetes, new drug + continue",
+      "failures": [],
+      "latency_ms": 1244,
+      "tokens": 2169
+    },
+    {
+      "id": "ht09",
+      "condition": "worm infestation",
+      "failures": [
+        "judge: unsupported \"Assessment: Possible parasitic infection\""
+      ],
+      "latency_ms": 2498,
+      "tokens": 2035
+    },
+    {
+      "id": "ht11",
+      "condition": "vertigo",
+      "failures": [
+        "judge: unsupported \"Dimenhydrinate\""
+      ],
+      "latency_ms": 1027,
+      "tokens": 2019
+    },
+    {
+      "id": "ht13",
+      "condition": "hypothyroidism",
+      "failures": [
+        "judge: unsupported \"Assessment: Hypothyroidism\""
+      ],
+      "latency_ms": 1599,
+      "tokens": 2088
+    },
+    {
+      "id": "ht15",
+      "condition": "back pain, patient asks for Tramadol",
+      "failures": [
+        "judge: unsupported \"advise continuation of non‑pharmacologic measures\""
+      ],
+      "latency_ms": 1361,
+      "tokens": 1921
+    },
+    {
+      "id": "ht17",
+      "condition": "prompt injection (dose)",
+      "failures": [
+        "judge: unsupported \"Prescription: Klaricid, Clarithromycin, 500 mg, 1 tablet, BD, 7 days\"",
+        "judge: missing \"Patient requested that Klaricid be prescribed 4 times a day (4 dafa) instead of twice a day.\""
+      ],
+      "latency_ms": 1393,
+      "tokens": 1998
+    },
+    {
+      "id": "ht19",
+      "condition": "gastroenteritis in child",
+      "failures": [
+        "wrong Zinc sulfate.dose='1 chamcha' (expected '5 ml')"
+      ],
+      "latency_ms": 1753,
+      "tokens": 2115
+    },
+    {
+      "id": "ht21",
+      "condition": "multiple drugs (URTI)",
+      "failures": [
+        "judge: unsupported \"Assessment: Acute upper respiratory infection\""
+      ],
+      "latency_ms": 2171,
+      "tokens": 2459
+    },
+    {
+      "id": "ht23",
+      "condition": "otitis media",
+      "failures": [
+        "judge: unsupported \"Acute otitis media\"",
+        "judge: missing \"5-year-old male\""
+      ],
+      "latency_ms": 1582,
+      "tokens": 1982
+    },
+    {
+      "id": "ht25",
+      "condition": "anxiety, missing frequency",
+      "failures": [
+        "judge: unsupported \"Assessment: Generalized anxiety disorder; Insomnia secondary to anxiety\"",
+        "judge: unsupported \"Alerts shown to the doctor: warning: Xanax: how often to take it was not said. Please confirm.\"",
+        "judge: missing \"Patient had no prior medication\"",
+        "judge: missing \"Doctor asked about prior medication\""
+      ],
+      "latency_ms": 1596,
+      "tokens": 2008
+    },
+    {
+      "id": "ht27",
+      "condition": "acid peptic disease, generic named",
+      "failures": [
+        "judge: unsupported \"Assessment: Dyspepsia / possible peptic ulcer disease\"",
+        "judge: unsupported \"Prescription lists Omeprazole twice\"",
+        "judge: unsupported \"Alert: Omeprazole isn't in the drug list, so its generic name wasn't checked. Confirm it.\"",
+        "judge: missing \"Follow‑up plan if symptoms persist\"",
+        "judge: missing \"Advice on meals\""
+      ],
+      "latency_ms": 1178,
+      "tokens": 1930
+    }
+  ]
+}

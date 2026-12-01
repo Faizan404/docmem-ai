@@ -22,7 +22,7 @@ from app.schemas.note import PatientContext  # noqa: E402
 
 from evals import ROOT
 from evals.budget import BudgetExhausted, budget
-from evals.judge import judge
+from evals.judge import JUDGE_VERSION, judge
 from evals.metrics import aggregate, score_case
 
 DATASETS = ROOT / "data" / "synthetic"
@@ -61,7 +61,7 @@ async def draft_cached(case: dict, run_dir: Path, effort: str) -> dict:
 
 
 async def judge_cached(case: dict, note: dict, run_dir: Path) -> dict:
-    path = run_dir / f"{case['id']}.judge.json"
+    path = run_dir / f"{case['id']}.{JUDGE_VERSION}.json"
     if path.exists():
         return json.loads(path.read_text())
     verdict = await judge(case["id"], case["transcript"], note)
