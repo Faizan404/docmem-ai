@@ -42,7 +42,8 @@ export function AlertList({
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) return;
+      // Nothing to animate when the note has no open alerts (the list isn't rendered).
+      if (prefersReducedMotion() || !scope.current?.querySelector("[data-alert]")) return;
       gsap.from("[data-alert]", { opacity: 0, y: -8, duration: 0.4, stagger: 0.08, ease: "power2.out", delay: 0.15 });
     },
     { scope },
@@ -324,12 +325,14 @@ export function NotePad({
                       return (
                         <label key={f.key} className="flex flex-col">
                           <span className="text-xs text-ink-faint">{f.label}</span>
-                          <input
+                          {/* Textarea so long values ("2 sprays each nostril") wrap instead of being cut off. */}
+                          <textarea
+                            rows={1}
                             readOnly={readOnly}
                             value={v ?? ""}
                             placeholder={readOnly ? "Not specified" : "Not said"}
-                            onChange={(e) => setRx(rx.id, f.key, e.target.value)}
-                            className={`tabular -mx-1.5 h-8 rounded-md bg-transparent px-1.5 font-semibold text-ink placeholder:font-semibold hover:bg-sheet focus:bg-sheet focus:outline-none focus:ring-2 focus:ring-pen/30 read-only:hover:bg-transparent ${
+                            onChange={(e) => setRx(rx.id, f.key, e.target.value.replace(/\n/g, " "))}
+                            className={`tabular -mx-1.5 min-h-8 resize-none rounded-md bg-transparent px-1.5 py-1 leading-6 font-semibold text-ink [field-sizing:content] placeholder:font-semibold hover:bg-sheet focus:bg-sheet focus:outline-none focus:ring-2 focus:ring-pen/30 read-only:hover:bg-transparent ${
                               readOnly ? "placeholder:text-ink-faint" : "placeholder:text-warning"
                             } ${v || readOnly ? "" : "ring-1 ring-warning/40"}`}
                           />
