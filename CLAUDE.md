@@ -2,7 +2,7 @@
 
 Ambient clinical scribe for Pakistani doctors. It turns an Urdu / English (code-switched, Roman Urdu) consultation into a grounded SOAP note and prescription that the doctor reviews and approves. The full product plan and 30-day milestones are in `../docmem.md` (written under the earlier name "Shifa Scribe").
 
-**Status:** Milestone 1 UI is done (mock API in localStorage). Backend in progress: `services/api` drafts grounded notes with Groq (`POST /dev/note`). Next: synthetic data, verifier, evals, then wiring the UI to the API.
+**Status:** Milestone 1 is complete. The web app drafts notes through `services/api` (`POST /dev/note`, Groq) when `NEXT_PUBLIC_API_URL` is set; accounts, patients and visits are still in localStorage. The eval harness lives in `evals/`, and the latest results are in the README. Next: Milestone 2 (recording, Whisper, persistence in Postgres, real login, PDF) plus prompt v3 for inferred diagnoses.
 
 ## Working with the user
 
@@ -24,7 +24,9 @@ pnpm --filter @docmem/web icons                                      # regenerat
 pnpm api                       # FastAPI on http://localhost:8000 (docs at /docs)
 pnpm api:test                  # backend unit tests (no LLM calls)
 cd services/api && RUN_LIVE=1 uv run pytest -m live -s               # tests that call Groq
-cd services/api && uv run ruff check app tests && uv run ruff format app tests
+cd services/api && uv run ruff check app tests ../../evals && uv run ruff format app tests ../../evals
+uv run --project services/api python -m evals.run_evals --split dev            # eval (from repo root)
+uv run --project services/api python -m evals.run_evals --data v2-hard --split test --half --judge
 ```
 
 Before finishing a change: `pnpm typecheck` and `pnpm lint` must pass, and UI changes should be checked in a browser. For backend changes, `pnpm api:test` and ruff must pass; run the live tests when prompts or drafting logic change.
@@ -45,7 +47,12 @@ services/api/            FastAPI (Python 3.12, uv). app/: config, db, llm/ (clie
                          drafting/ (prompt, llm_schema, spans, service), safety/allergy, routers/, schemas/
 ```
 
-Planned (not built yet): `services/mcp-tools`, `evals/`, `data/`.
+evals/                   specs.py (cases = answer keys), generate.py, perturb.py (hard set), metrics.py,
+                         judge.py, run_evals.py, budget.py (rate/day limits), reports/ (committed)
+data/                    synthetic/v1 and v2-hard (generated cases), drugs/brands.csv (brand -> generic)
+```
+
+Planned (not built yet): `services/mcp-tools`.
 
 ## Architecture rules
 
@@ -65,7 +72,17 @@ Planned (not built yet): `services/mcp-tools`, `evals/`, `data/`.
 - **Safety-critical rules live in code, not the prompt:** missing-field alerts, unsupported-quote alerts, allergy checks.
 - API schemas mirror `packages/shared-types` and are camelCase on the wire (`ApiModel` alias generator).
 - Bump `PROMPT_VERSION` on every prompt change. The transcript is untrusted data: keep it delimited and keep the injection rule in the prompt.
+- **Brand -> generic comes from `data/drugs/brands.csv` in code** (`app/safety/brands.py`), not from the model.
+- Default `draft_reasoning_effort` is `low` (same eval accuracy as medium, ~40% faster).
 - Postgres is local (`DATABASE_URL`). pgvector isn't installed yet (needed in Week 3: `brew install pgvector`).
+
+## Evals
+
+- **Groq free tier:** 30 RPM, 8k TPM, 1k RPD, 200k tokens/day per model. `evals/budget.py` paces runs and stops at 180k/day. Check `Tokens today` before big runs, and prefer `--half` or `--split dev` when the budget is tight.
+- **Answer keys come from `evals/specs.py`,** never from an LLM. The LLM only writes conversations, and `generate.py` checks them in code.
+- **Caches:** drafts are cached per dataset/prompt/model/effort in `evals/runs/` (git-ignored); judge results per `JUDGE_VERSION`. Bump `PROMPT_VERSION` or `JUDGE_VERSION` to force fresh results.
+- **Check the scorer before trusting a perfect score:** break a note on purpose and confirm the failure is caught.
+- **Code metrics are the headline;** the LLM judge is noisy and reported separately.
 
 ## Next.js 16 gotchas (read `apps/web/AGENTS.md`)
 
