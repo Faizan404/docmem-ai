@@ -55,7 +55,7 @@ export interface NewPatient {
 export class ApiError extends Error {
   constructor(
     message: string,
-    public readonly code: "not_found" | "invalid" | "unauthorized",
+    public readonly code: "not_found" | "invalid" | "unauthorized" | "unavailable",
   ) {
     super(message);
   }
@@ -156,7 +156,59 @@ function emptyNote(): ClinicalNote {
   };
 }
 
-export function createMockClient(): ApiClient {
+// ---------------------------------------------------------------------------
+// Drafting over HTTP (FastAPI service)
+// ---------------------------------------------------------------------------
+
+/** Turns a transcript into a note. The mock uses sample answers; HTTP calls the API. */
+export interface Drafter {
+  draft(transcript: string, patient: Patient | undefined): Promise<ClinicalNote>;
+}
+
+export function createHttpDrafter(baseUrl: string): Drafter {
+  const url = `${baseUrl.replace(/\/$/, "")}/dev/note`;
+  return {
+    async draft(transcript, patient) {
+      let res: Response;
+      try {
+        res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            transcript,
+            patient: patient && {
+              age: patient.age,
+              sex: patient.sex,
+              allergies: patient.allergies,
+              chronicConditions: patient.chronicConditions,
+            },
+          }),
+        });
+      } catch {
+        throw new ApiError(
+          "The drafting service couldn't be reached. Check that the API is running, then try again.",
+          "unavailable",
+        );
+      }
+      if (!res.ok) {
+        const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+        const detail = typeof body?.detail === "string" ? body.detail : null;
+        throw new ApiError(
+          detail ?? `Drafting failed (error ${res.status}). Try again.`,
+          res.status === 422 ? "invalid" : "unavailable",
+        );
+      }
+      const data = (await res.json()) as { note: ClinicalNote };
+      return data.note;
+    },
+  };
+}
+
+/**
+ * Mock client. Pass a `drafter` to send drafting to the real API while
+ * accounts, patients and visits still live in localStorage.
+ */
+export function createMockClient(options: { drafter?: Drafter } = {}): ApiClient {
   const requireDoctor = (s: Store) => {
     if (!s.doctor || !isSignedIn(s)) throw new ApiError("Sign in to continue.", "unauthorized");
     return s.doctor;
@@ -271,11 +323,23 @@ export function createMockClient(): ApiClient {
       async draft(vid, transcript) {
         if (!transcript.trim())
           throw new ApiError("Paste a transcript before drafting.", "invalid");
-        await delay(1600);
         const s = load();
         const visit = s.visits.find((v) => v.id === vid);
         if (!visit) throw new ApiError("Visit not found.", "not_found");
         const patient = s.patients.find((p) => p.id === visit.patientId);
+        if (options.drafter) {
+          const live = await options.drafter.draft(transcript, patient);
+          // Re-read: the store may have changed while the API was drafting.
+          const fresh = load();
+          const v = fresh.visits.find((x) => x.id === vid);
+          if (!v) throw new ApiError("Visit not found.", "not_found");
+          v.transcript = transcript;
+          v.note = live;
+          v.status = "review";
+          save(fresh);
+          return v;
+        }
+        await delay(1600);
         const sample = findSample(transcript);
         let note = sample ? sample.build(transcript) : emptyNote();
         // Allergy alerts only apply when the allergy is on the patient's record.

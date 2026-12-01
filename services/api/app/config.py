@@ -33,8 +33,10 @@ class Settings(BaseSettings):
 
     # Browser origins allowed to call the API (the Next.js app in dev).
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
-    # Also allow phones on the local network during development.
-    cors_origin_regex: str = r"^https?://(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?$"
+    # Also allow any local port and phones on the local network during development.
+    cors_origin_regex: str = (
+        r"^https?://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?$"
+    )
 
     @property
     def async_database_url(self) -> str:
