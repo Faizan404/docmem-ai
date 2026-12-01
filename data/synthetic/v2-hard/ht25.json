@@ -1,0 +1,47 @@
+{
+  "id": "ht25",
+  "split": "test",
+  "condition": "anxiety, missing frequency",
+  "traps": [
+    "missing_info"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ka naam kya hai?\nPatient: Assalam-o-Alaikum, mera naam Aisha hai.\nDoctor: Aapko kaunsi problem se takleef hai?\nPatient: Mujhe raaton mein neend nahi aati aur din bhar zyada fikar rehti hai.\nDoctor: Kya aapne pehle koi dawa li hai?\nPatient: Nahi, abhi tak koi dawa nahi li.\nDoctor: Xanax 0... nahi, Xanax 0.25 1 tablet, 7 days\nDoctor: Baqi plan ke liye aapko regular exercise aur stress management techniques sikhayenge.",
+  "patient": {
+    "age": 34,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Alprazolam",
+        "brand": "Xanax",
+        "strength": "0.25 mg",
+        "dose": "1 tablet",
+        "frequency": null,
+        "duration": "7 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {
+      "0": [
+        "frequency"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t25",
+  "perturbations": [
+    {
+      "drug": "Xanax 0.25",
+      "wording": "english",
+      "structure": "correction"
+    }
+  ]
+}

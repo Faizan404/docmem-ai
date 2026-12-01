@@ -1,0 +1,6 @@
+# Eval harness: same rules as the API, wider lines for the case table and prompts.
+extend = "../services/api/pyproject.toml"
+line-length = 125
+
+[lint.per-file-ignores]
+"specs.py" = ["E501"]  # one case per row reads better than wrapped rows

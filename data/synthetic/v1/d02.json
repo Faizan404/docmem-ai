@@ -1,0 +1,55 @@
+{
+  "id": "d02",
+  "split": "dev",
+  "condition": "fever + penicillin allergy",
+  "traps": [
+    "missing_info",
+    "allergy"
+  ],
+  "transcript": "Doctor: Assalam o alaikum, aap ka naam?\nPatient: Assalam, mera naam Sara Khan hai.\nDoctor: Aap ko kitni der se bukhar hai?\nPatient: Chaar din ho gaye.\nDoctor: Sore throat aur swallowing pain?\nPatient: Haan, bahut dard hota hai.\nDoctor: Panadol 500 do goli din mein teen dafa, khane ke baad\nDoctor: Augmentin 625 ek goli, paanch din\nDoctor: Baqi sab kuch theek hai, aap ko aur koi allergy?\nPatient: Sirf penicillin se allergy hai.\nDoctor: Theek hai, dawa lena shuru karein, aur agar fever barhta raha to hospital jaayein.",
+  "patient": {
+    "age": 58,
+    "sex": "female",
+    "allergies": [
+      "Penicillin"
+    ],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Paracetamol",
+        "brand": "Panadol",
+        "strength": "500 mg",
+        "dose": "2 tablets",
+        "frequency": "TDS",
+        "duration": null
+      },
+      {
+        "generic": "Amoxicillin + Clavulanic acid",
+        "brand": "Augmentin",
+        "strength": "625 mg",
+        "dose": "1 tablet",
+        "frequency": null,
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {
+      "0": [
+        "duration"
+      ],
+      "1": [
+        "frequency"
+      ]
+    },
+    "allergy_conflicts": [
+      1
+    ],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

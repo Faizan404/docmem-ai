@@ -1,0 +1,70 @@
+{
+  "id": "t22",
+  "split": "test",
+  "condition": "multiple drugs (diabetes + BP + lipids)",
+  "traps": [
+    "multi_drug",
+    "continue",
+    "missing_info"
+  ],
+  "transcript": "Doctor: Good morning, how are you feeling today?\nPatient: I am fine, sir. Just here for my routine check-up.\nDoctor: Your blood pressure is 138/86. Is that okay with you?\nPatient: Yes, sir. It’s been stable.\nDoctor: Lipid profile\nDoctor: Glucophage 500 ek goli subah shaam, continue karein\nDoctor: Norvasc 5 mg ek goli din mein ek dafa, continue karein\nDoctor: Lipitor 10 ek goli raat ko sone se pehle, ek mahina\nDoctor: Disprin 75 ek goli din mein ek dafa, khane ke baad",
+  "patient": {
+    "age": 61,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": [
+      "Type 2 diabetes",
+      "Hypertension"
+    ]
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Metformin",
+        "brand": "Glucophage",
+        "strength": "500 mg",
+        "dose": "1 tablet",
+        "frequency": "BD",
+        "duration": "Ongoing"
+      },
+      {
+        "generic": "Amlodipine",
+        "brand": "Norvasc",
+        "strength": "5 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "Ongoing"
+      },
+      {
+        "generic": "Atorvastatin",
+        "brand": "Lipitor",
+        "strength": "10 mg",
+        "dose": "1 tablet",
+        "frequency": "HS",
+        "duration": "1 month"
+      },
+      {
+        "generic": "Aspirin",
+        "brand": "Disprin",
+        "strength": "75 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": null
+      }
+    ],
+    "investigations": [
+      "Lipid profile"
+    ],
+    "missing": {
+      "3": [
+        "duration"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

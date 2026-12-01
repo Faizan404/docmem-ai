@@ -1,0 +1,47 @@
+[project]
+name = "docmem-api"
+version = "0.1.0"
+description = "DocMem backend: drafting, grounding and evals for clinical notes"
+readme = "README.md"
+authors = [
+    { name = "Faizan404", email = "fm1847404@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.32.0",
+    "fastapi>=0.165.0",
+    "langfuse>=5.2.0",
+    "openai>=3.60.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "rapidfuzz>=3.14.6",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "uvicorn[standard]>=0.55.0",
+]
+
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+# One event loop for the session: the LLM client is cached and bound to the loop it was made in.
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+markers = ["live: calls the real LLM (set RUN_LIVE=1)"]

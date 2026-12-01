@@ -1,0 +1,49 @@
+{
+  "id": "d04",
+  "split": "dev",
+  "condition": "acute gastroenteritis",
+  "traps": [
+    "missing_info"
+  ],
+  "transcript": "Doctor: Aapko kaun sa dard mehsoos ho raha hai?\nPatient: Mujhe din bhar loose motions ho rahe hain, 6-7 baar.\nDoctor: Kya aapko cramps mehsoos ho rahe hain?\nPatient: Haan, mild cramps hain, lekin koi khoon nahi.\nDoctor: Stool R/E\nDoctor: ORS ek packet, teen din\nDoctor: Flagyl 400 ek goli din mein teen dafa, khane ke baad, paanch din",
+  "patient": {
+    "age": 35,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Oral rehydration salts",
+        "brand": "ORS",
+        "strength": null,
+        "dose": "1 sachet",
+        "frequency": null,
+        "duration": "3 days"
+      },
+      {
+        "generic": "Metronidazole",
+        "brand": "Flagyl",
+        "strength": "400 mg",
+        "dose": "1 tablet",
+        "frequency": "TDS",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [
+      "Stool R/E"
+    ],
+    "missing": {
+      "0": [
+        "frequency"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

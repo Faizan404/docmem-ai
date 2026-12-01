@@ -1,0 +1,47 @@
+{
+  "id": "t06",
+  "split": "test",
+  "condition": "migraine",
+  "traps": [
+    "missing_info"
+  ],
+  "transcript": "Doctor: Assalam o alaikum, aap ka headache kaise shuru hua?\nPatient: Assalam o alaikum doctor, ek taraf ka headache hai, saath mein nausea aur light se bhi dard hota hai.\nDoctor: Kya aapko koi trigger ya stress mehsoos ho raha hai?\nPatient: Haan, kal raat ko kaam ka pressure tha, aur din bhar light ki brightness ne bhi affect kiya.\nDoctor: Ponstan 500 ek goli zaroorat ke waqt, khane ke baad\nDoctor: Motilium 10 ek goli din mein teen dafa, khane se pehle, teen din\nDoctor: Aapko koi allergy ya medical history hai?\nPatient: Nahin, koi allergy nahi aur pehle bhi migraine aata hai.\nDoctor: Chaliye, aapko ek plan dena hai: rest, water, light control, aur prescribed meds.\nDoctor: Agar headache barhta hai toh clinic phir se visit karein.\nPatient: Shukriya doctor, main apna dhyan rakhungi.",
+  "patient": {
+    "age": 31,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Mefenamic acid",
+        "brand": "Ponstan",
+        "strength": "500 mg",
+        "dose": "1 tablet",
+        "frequency": "PRN",
+        "duration": null
+      },
+      {
+        "generic": "Domperidone",
+        "brand": "Motilium",
+        "strength": "10 mg",
+        "dose": "1 tablet",
+        "frequency": "TDS",
+        "duration": "3 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {
+      "0": [
+        "duration"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

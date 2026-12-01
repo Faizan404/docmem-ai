@@ -1,0 +1,37 @@
+{
+  "id": "d12",
+  "split": "dev",
+  "condition": "heart failure follow-up (sound-alike)",
+  "traps": [
+    "sound_alike"
+  ],
+  "transcript": "Doctor: Assalam o alaikum, aap ka haal kaisa hai?\nPatient: Assalam, sir, mujhe paon ki sujan aur chalne se saans ki kami ho rahi hai.\nDoctor: Aap ke paas koi dard ya khun ki jhad jhad bhi hoti hai?\nPatient: Nahin, sir, sirf sujan aur saans lene mein mushkil.\nDoctor: Lasix 40 ek goli roz subah ek dafa, ek mahina\nDoctor: Aapko khana khane ke baad thoda paani peena chahiye, aur khane ke baad 2 ghante ke baad davaa leni hogi.\nDoctor: Agar koi side effect mehsoos ho, to turant call karein.\nDoctor: Shukriya, aapko jaldi sehatmandi ki dua.",
+  "patient": {
+    "age": 66,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": [
+      "Heart failure"
+    ]
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Furosemide",
+        "brand": "Lasix",
+        "strength": "40 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "1 month"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

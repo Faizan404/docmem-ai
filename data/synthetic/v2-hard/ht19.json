@@ -1,0 +1,54 @@
+{
+  "id": "ht19",
+  "split": "test",
+  "condition": "gastroenteritis in child",
+  "traps": [],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ke bachay ka kya haal hai?\nPatient: Bachay ko 2 din se dast ho rahe hain, par woh pani achi tarah pi raha hai.\nDoctor: Kya usne koi naya khana khaya hai ya koi dawa li hai?\nPatient: Nahi, sir. Usne sirf ghar ka khana khaya hai.\nDoctor: Acha, toh ORS ek packet din mein teen dafaa, teen din\nDoctor: das din tak Zinc syrup ek chamcha din mein ek dafaa\nDoctor: Bachay ko paani aur is dawai se aaram milega. Agar dast barhta rahe ya bukhar ho, to clinic aana.",
+  "patient": {
+    "age": 3,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Oral rehydration salts",
+        "brand": "ORS",
+        "strength": null,
+        "dose": "1 sachet",
+        "frequency": "TDS",
+        "duration": "3 days"
+      },
+      {
+        "generic": "Zinc sulfate",
+        "brand": null,
+        "strength": null,
+        "dose": "5 ml",
+        "frequency": "OD",
+        "duration": "10 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t19",
+  "perturbations": [
+    {
+      "drug": "ORS",
+      "wording": "spelling",
+      "structure": "correction"
+    },
+    {
+      "drug": "Zinc syrup",
+      "wording": "spelling",
+      "structure": "reorder"
+    }
+  ]
+}

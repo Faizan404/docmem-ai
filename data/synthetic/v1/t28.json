@@ -1,0 +1,46 @@
+{
+  "id": "t28",
+  "split": "test",
+  "condition": "heart failure + nothing missing",
+  "traps": [
+    "continue",
+    "multi_drug"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ka haal kaisa hai?\nPatient: Wa Alaikum Salaam, Doctor, main theek hoon.\nDoctor: Aap ko pehle se heart failure ka diagnosis hua tha, aur ab aap ke symptoms kaise hain?\nPatient: Ab breathing better ho gayi hai, aur swelling kam ho gayi hai.\nDoctor: Lasix 40 ek goli roz subah ek dafa, continue karein\nDoctor: Concor 2.5 ek goli din mein ek dafa, continue karein\nDoctor: Aap ko regular exercise aur low sodium diet continue rakhna hoga. Next check-up next month.",
+  "patient": {
+    "age": 70,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": [
+      "Heart failure"
+    ]
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Furosemide",
+        "brand": "Lasix",
+        "strength": "40 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "Ongoing"
+      },
+      {
+        "generic": "Bisoprolol",
+        "brand": "Concor",
+        "strength": "2.5 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "Ongoing"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

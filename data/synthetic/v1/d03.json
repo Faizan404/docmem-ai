@@ -1,0 +1,37 @@
+{
+  "id": "d03",
+  "split": "dev",
+  "condition": "type 2 diabetes follow-up",
+  "traps": [
+    "continue"
+  ],
+  "transcript": "Doctor: Assalam o Alaikum, aap kaise hain?\nPatient: Waalikum assalam doctor, theek hoon.\nDoctor: Aap ka HbA1c 8.2 hai, koi changes feel kar rahe hain?\nPatient: Nahi, sir. Bas thodi thakaan.\nDoctor: Glucophage 500 ek goli subah shaam, khane ke saath, continue karein\nDoctor: Aapko diet aur exercise par bhi focus karna hoga.\nDoctor: Aaj ke liye bas itna hi, next appointment aapko aagla mahina dena hai.",
+  "patient": {
+    "age": 52,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": [
+      "Type 2 diabetes"
+    ]
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Metformin",
+        "brand": "Glucophage",
+        "strength": "500 mg",
+        "dose": "1 tablet",
+        "frequency": "BD",
+        "duration": "Ongoing"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 2
+  }
+}

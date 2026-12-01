@@ -1,0 +1,45 @@
+{
+  "id": "ht13",
+  "split": "test",
+  "condition": "hypothyroidism",
+  "traps": [
+    "continue"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ka weight gain aur thandi ka mahol kaise hai?\nPatient: Walaikum Salam, doctor. Main kaafi weight gain kar rahi hoon aur hamesha thandi mehsoos hoti hai.\nDoctor: Aapke lab reports mein TSH high aaya hai. Aapko TSH after 6 weeks test karwana hoga.\nDoctor: Thyroxine 50 mcg likh raha hoon. 1 tablet once a day, khane se pehle, continue rakhein.\nPatient: Shukriya doctor, main aapki salah ko follow karungi.\nDoctor: Aapko diet mein protein aur fiber barhane ki salah dungi, aur exercise bhi shuru karein.\nDoctor: Aapko 6 hafton mein dobara TSH test karwana hoga, aur uske baad dosage adjust karenge.",
+  "patient": {
+    "age": 44,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Levothyroxine",
+        "brand": null,
+        "strength": "50 mcg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "Ongoing"
+      }
+    ],
+    "investigations": [
+      "TSH after 6 weeks"
+    ],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t13",
+  "perturbations": [
+    {
+      "drug": "Thyroxine 50 mcg",
+      "wording": "english",
+      "structure": "split"
+    }
+  ]
+}

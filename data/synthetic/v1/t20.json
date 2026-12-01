@@ -1,0 +1,36 @@
+{
+  "id": "t20",
+  "split": "test",
+  "condition": "dengue suspected",
+  "traps": [],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ka kya haal hai?\nPatient: Walaikum salam, doctor, mujhe high fever, body ache, aur aankhon ke peeche dard ho raha hai.\nDoctor: Mujhe lagta hai dengue ka shuba hai. CBC test karwana hoga.\nDoctor: Aur NS1 antigen bhi check karenge.\nDoctor: Panadol 500 do goli din mein char dafa, teen din\nDoctor: Aapko rest aur plenty of fluids lena hoga.",
+  "patient": {
+    "age": 33,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Paracetamol",
+        "brand": "Panadol",
+        "strength": "500 mg",
+        "dose": "2 tablets",
+        "frequency": "QID",
+        "duration": "3 days"
+      }
+    ],
+    "investigations": [
+      "CBC",
+      "NS1 antigen"
+    ],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 2
+  }
+}

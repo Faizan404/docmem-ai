@@ -1,18 +1,24 @@
 "use client";
 
 import { SAMPLE_CONSULTATIONS } from "@docmem/api-client";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/primitives";
+import { liveDrafting } from "@/lib/api";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 export function DraftInput({
+  text,
+  onTextChange,
   error,
   onSubmit,
 }: {
+  /** Kept by the parent so a failed draft doesn't wipe what the doctor pasted. */
+  text: string;
+  onTextChange: (text: string) => void;
   error: string | null;
   onSubmit: (transcript: string) => void;
 }) {
-  const [text, setText] = useState("");
+  const setText = onTextChange;
   const scope = useRef<HTMLDivElement>(null);
   const { contextSafe } = useGSAP({ scope });
 
@@ -72,7 +78,11 @@ export function DraftInput({
         <h2 id="samples-title" className="font-bold">
           Sample consultations
         </h2>
-        <p className="mt-1 text-sm text-ink-soft">Role-played visits for trying DocMem out.</p>
+        <p className="mt-1 text-sm text-ink-soft">
+          {liveDrafting
+            ? "Role-played visits for trying DocMem out."
+            : "The drafting service isn't connected, so only these samples can be drafted."}
+        </p>
         <ul className="mt-4 flex flex-col gap-2">
           {SAMPLE_CONSULTATIONS.map((s) => (
             <li key={s.id}>

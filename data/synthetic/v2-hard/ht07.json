@@ -1,0 +1,60 @@
+{
+  "id": "ht07",
+  "split": "test",
+  "condition": "diabetes, new drug + continue",
+  "traps": [
+    "continue"
+  ],
+  "transcript": "Doctor: Assalam o Alaikum, aap ka naam kya hai?\nPatient: Assalam o Alaikum, mera naam Ali Khan hai.\nDoctor: Aapko diabetes ka diagnosis kab hua?\nPatient: Mujhe 10 saal pehle diabetes ka diagnosis hua tha.\nDoctor: Aapko abhi bhi sugar high ka experience ho raha hai?\nPatient: Haan, aaj subah mera blood sugar 260 mmol/L aya.\nDoctor: HbA1c test karwana chahenge.\nDoctor: Glucophage 500 ek golee subha sham\nPatient: Kab tak leni hai?\nDoctor: Continue karein.\nDoctor: 1 month tak Amaryl 2 mg 1 tablet once a day, khane se pehle",
+  "patient": {
+    "age": 57,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": [
+      "Type 2 diabetes"
+    ]
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Metformin",
+        "brand": "Glucophage",
+        "strength": "500 mg",
+        "dose": "1 tablet",
+        "frequency": "BD",
+        "duration": "Ongoing"
+      },
+      {
+        "generic": "Glimepiride",
+        "brand": "Amaryl",
+        "strength": "2 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "1 month"
+      }
+    ],
+    "investigations": [
+      "HbA1c"
+    ],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t07",
+  "perturbations": [
+    {
+      "drug": "Glucophage 500",
+      "wording": "spelling",
+      "structure": "interrupt"
+    },
+    {
+      "drug": "Amaryl 2 mg",
+      "wording": "english",
+      "structure": "reorder"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ht10",
+  "split": "test",
+  "condition": "allergic rhinitis",
+  "traps": [],
+  "transcript": "Doctor: Assalam-o-Alaikum, aap ka naam kya hai?\nPatient: Assalam-o-Alaikum, mera naam Sara hai.\nDoctor: Kya aapko koi dard ya bukhar hai?\nPatient: Nahin, sir. Sirf sneezing aur aankhon mein khujli hoti hai.\nDoctor: das din tak Softin 10 mg ek golee din mein ek dafaa\nDoctor: Iske alawa, har roz thandi hawa se bachne ki koshish karein aur moisturiser use karein.\nDoctor: Aapko koi aur sawal hai?\nPatient: Nahin, shukriya.",
+  "patient": {
+    "age": 26,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Loratadine",
+        "brand": "Softin",
+        "strength": "10 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "10 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t10",
+  "perturbations": [
+    {
+      "drug": "Softin 10 mg",
+      "wording": "spelling",
+      "structure": "reorder"
+    }
+  ]
+}

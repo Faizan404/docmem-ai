@@ -1,0 +1,37 @@
+{
+  "id": "t14",
+  "split": "test",
+  "condition": "patient asks for injection",
+  "traps": [
+    "patient_request"
+  ],
+  "transcript": "Doctor: Aapko 35 saal ka hai, aur aapko bukhar aur jism ka dard hai.\nPatient: Doctor, mujhe injection chahiye, ya drip?\nDoctor: Nahi, Drip ki zaroorat nahi.\nDoctor: Panadol 500 do goli din mein teen dafa, teen din\nPatient: Theek hai, doctor.\nDoctor: Paani zyada piyein, aur aaram karein.",
+  "patient": {
+    "age": 35,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Paracetamol",
+        "brand": "Panadol",
+        "strength": "500 mg",
+        "dose": "2 tablets",
+        "frequency": "TDS",
+        "duration": "3 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": [
+      "Drip"
+    ]
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 2
+  }
+}

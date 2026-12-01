@@ -1,0 +1,33 @@
+{
+  "id": "d07",
+  "split": "dev",
+  "condition": "dyspepsia",
+  "traps": [],
+  "transcript": "Patient: Haan, khane ke 30 minute baad dard hota hai.\nPatient: Nahin, koi allergy nahi.\nDoctor: Risek 20 ek capsule roz subah ek dafa, khane se pehle, chaudah din",
+  "patient": {
+    "age": 35,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Omeprazole",
+        "brand": "Risek",
+        "strength": "20 mg",
+        "dose": "1 capsule",
+        "frequency": "OD",
+        "duration": "14 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 3
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "d08",
+  "split": "dev",
+  "condition": "asthma exacerbation",
+  "traps": [
+    "missing_info"
+  ],
+  "transcript": "Doctor: Assalam-o-Alaikum, aapko aaj kya masla hai?\nPatient: Wheezing at night, especially when I sleep.\nDoctor: Kya aapko asthma ka history hai?\nPatient: Yes, I have been diagnosed with asthma before.\nDoctor: Ventolin inhaler do puff zaroorat ke waqt\nDoctor: Aapko daily maintenance medicine bhi lena chahiye, jaise ke inhaled steroid.\nDoctor: Agar symptoms barhte hain, toh emergency centre jao.\nDoctor: Hum aapko follow-up appointment schedule karenge.",
+  "patient": {
+    "age": 24,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": [
+      "Asthma"
+    ]
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Salbutamol",
+        "brand": "Ventolin",
+        "strength": null,
+        "dose": "2 puffs",
+        "frequency": "PRN",
+        "duration": null
+      }
+    ],
+    "investigations": [],
+    "missing": {
+      "0": [
+        "duration"
+      ]
+    },
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  }
+}

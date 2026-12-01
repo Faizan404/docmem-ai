@@ -1,0 +1,69 @@
+{
+  "id": "ht21",
+  "split": "test",
+  "condition": "multiple drugs (URTI)",
+  "traps": [
+    "multi_drug"
+  ],
+  "transcript": "Doctor: Assalam o Alaikum, aap ko kya masla hai?\nPatient: Assalam, mujhe khansi, blocked nose aur bukhar hai, 4 din se.\nDoctor: Kya aapko koi allergy ya asthma ka history hai?\nPatient: Nahi, koi pehle se problem nahi.\nDoctor: Panadol 500 2 tablets three times a day\nPatient: Kitne din leni hai?\nDoctor: 3 days.\nDoctor: Rigix 10 mg likh raha hoon. 1 tablet at night before sleeping, 5 days.\nDoctor: Acha, toh Hydryllin syrup 10 ml three times a day, 5 days\nDoctor: Paani zyada piyen aur rest karen, agar bukhar 38.5 se upar gaya to phir se aana.\nPatient: Shukriya doctor, main dawa le kar aaj hi ghar jaungi.",
+  "patient": {
+    "age": 28,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Paracetamol",
+        "brand": "Panadol",
+        "strength": "500 mg",
+        "dose": "2 tablets",
+        "frequency": "TDS",
+        "duration": "3 days"
+      },
+      {
+        "generic": "Cetirizine",
+        "brand": "Rigix",
+        "strength": "10 mg",
+        "dose": "1 tablet",
+        "frequency": "HS",
+        "duration": "5 days"
+      },
+      {
+        "generic": "Diphenhydramine + Ammonium chloride",
+        "brand": "Hydryllin",
+        "strength": null,
+        "dose": "10 ml",
+        "frequency": "TDS",
+        "duration": "5 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t21",
+  "perturbations": [
+    {
+      "drug": "Panadol 500",
+      "wording": "english",
+      "structure": "interrupt"
+    },
+    {
+      "drug": "Rigix 10 mg",
+      "wording": "english",
+      "structure": "split"
+    },
+    {
+      "drug": "Hydryllin syrup",
+      "wording": "english",
+      "structure": "correction"
+    }
+  ]
+}

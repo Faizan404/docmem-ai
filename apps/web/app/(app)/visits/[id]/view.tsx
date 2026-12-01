@@ -39,6 +39,7 @@ export function VisitView() {
   });
   const [draftVisit, { isLoading: drafting }] = useDraftVisitMutation();
   const [error, setError] = useState<string | null>(null);
+  const [transcriptText, setTranscriptText] = useState("");
 
   async function draft(transcript: string) {
     setError(null);
@@ -67,7 +68,7 @@ export function VisitView() {
         {drafting ? (
           <Drafting />
         ) : visit.status === "draft_input" || !visit.note ? (
-          <DraftInput error={error} onSubmit={draft} />
+          <DraftInput text={transcriptText} onTextChange={setTranscriptText} error={error} onSubmit={draft} />
         ) : (
           <Review visit={visit} patient={patient} />
         )}

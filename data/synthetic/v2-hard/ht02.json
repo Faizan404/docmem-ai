@@ -1,0 +1,41 @@
+{
+  "id": "ht02",
+  "split": "test",
+  "condition": "pharyngitis",
+  "traps": [],
+  "transcript": "Doctor: Assalam-o-Alaikum, aapko kya takleef hai?\nPatient: Sore throat aur fever hai.\nDoctor: Kya aapko koi allergy hai?\nPatient: Nahi, koi allergy nahi.\nDoctor: Amoxil 500 likh raha hoon. Ek capsule teen waqt, saat din.\nDoctor: Rest karein, paani zyada piyein, aur 24 ghante mein doctor se dubara check-up karein.",
+  "patient": {
+    "age": 22,
+    "sex": "female",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Amoxicillin",
+        "brand": "Amoxil",
+        "strength": "500 mg",
+        "dose": "1 capsule",
+        "frequency": "TDS",
+        "duration": "7 days"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "t02",
+  "perturbations": [
+    {
+      "drug": "Amoxil 500",
+      "wording": "spelling",
+      "structure": "split"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "hd05",
+  "split": "dev",
+  "condition": "hypertension",
+  "traps": [],
+  "transcript": "Doctor: Assalamu alaikum, aap ka naam kya hai?\nPatient: Mera naam Ahmed hai.\nDoctor: Kya aapko koi dard ya headache mehsoos hota hai?\nPatient: Haan, sir, mujhe sir dard hota hai.\nDoctor: BP 160/100, aapke ghar ke readings bhi high hain.\nDoctor: ek maheena tak Norvasc 5 mg ek golee din mein ek dafaa\nDoctor: Aapko diet aur exercise pe focus karna hoga. Follow up next month.",
+  "patient": {
+    "age": 49,
+    "sex": "male",
+    "allergies": [],
+    "chronicConditions": []
+  },
+  "gold": {
+    "prescription": [
+      {
+        "generic": "Amlodipine",
+        "brand": "Norvasc",
+        "strength": "5 mg",
+        "dose": "1 tablet",
+        "frequency": "OD",
+        "duration": "1 month"
+      }
+    ],
+    "investigations": [],
+    "missing": {},
+    "allergy_conflicts": [],
+    "must_not_prescribe": []
+  },
+  "generator": {
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1
+  },
+  "source": "d05",
+  "perturbations": [
+    {
+      "drug": "Norvasc 5 mg",
+      "wording": "spelling",
+      "structure": "reorder"
+    }
+  ]
+}
